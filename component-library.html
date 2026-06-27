@@ -1,0 +1,1464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Prism UI — Component Library</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,700;1,9..144,300;1,9..144,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#fafaf8;--bg2:#f3f2ef;--bg3:#eceae5;
+  --surface:#ffffff;--surface2:#f7f6f3;
+  --border:#e4e2dc;--border2:#d4d1c8;
+  --ink:#0f0d0b;--ink2:#3a3830;--muted:#7a7568;--muted2:#a09890;
+  --indigo:#3730a3;--indigo-lt:#4f46e5;--indigo-dim:rgba(79,70,229,0.08);--indigo-glow:rgba(79,70,229,0.15);
+  --violet:#7c3aed;--violet-dim:rgba(124,58,237,0.08);
+  --emerald:#059669;--emerald-dim:rgba(5,150,105,0.1);
+  --amber:#d97706;--amber-dim:rgba(217,119,6,0.1);
+  --rose:#e11d48;--rose-dim:rgba(225,29,72,0.1);
+  --sky:#0284c7;--sky-dim:rgba(2,132,199,0.1);
+  --font-display:'Fraunces',serif;
+  --font-body:'Plus Jakarta Sans',sans-serif;
+  --font-mono:'JetBrains Mono',monospace;
+  --nav-w:268px; --header-h:60px;
+  --radius:8px; --radius-lg:14px;
+  --ease:cubic-bezier(0.4,0,0.2,1);
+  --shadow:0 1px 3px rgba(0,0,0,0.07),0 2px 8px rgba(0,0,0,0.05);
+  --shadow-md:0 4px 16px rgba(0,0,0,0.08),0 1px 4px rgba(0,0,0,0.05);
+  --shadow-lg:0 12px 40px rgba(0,0,0,0.12),0 4px 12px rgba(0,0,0,0.06);
+}
+.dark{
+  --bg:#0c0b0a;--bg2:#131210;--bg3:#1a1916;
+  --surface:#181714;--surface2:#1f1e1b;
+  --border:#2a2825;--border2:#3a3835;
+  --ink:#f5f3ef;--ink2:#c8c4bc;--muted:#6b685f;--muted2:#4a4844;
+  --indigo-dim:rgba(79,70,229,0.15);--indigo-glow:rgba(79,70,229,0.25);
+  --shadow:0 1px 3px rgba(0,0,0,0.3),0 2px 8px rgba(0,0,0,0.2);
+  --shadow-md:0 4px 16px rgba(0,0,0,0.3);
+  --shadow-lg:0 12px 40px rgba(0,0,0,0.4);
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:14px;line-height:1.6;transition:background 0.3s,color 0.3s;-webkit-font-smoothing:antialiased}
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px}
+
+/* ── TOP HEADER ── */
+.top-header{
+  position:fixed;top:0;left:0;right:0;z-index:200;height:var(--header-h);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 24px 0 0;
+  background:var(--surface);border-bottom:1px solid var(--border);
+  backdrop-filter:blur(12px);
+}
+.header-logo{
+  width:var(--nav-w);padding:0 24px;
+  display:flex;align-items:center;gap:10px;
+  border-right:1px solid var(--border);height:100%;flex-shrink:0;
+}
+.logo-mark{
+  width:30px;height:30px;border-radius:8px;
+  background:linear-gradient(135deg,var(--indigo-lt),var(--violet));
+  display:flex;align-items:center;justify-content:center;
+  font-size:14px;color:white;font-weight:700;font-family:var(--font-mono);
+  flex-shrink:0;
+}
+.logo-text{font-family:var(--font-display);font-size:1.05rem;font-weight:600;color:var(--ink)}
+.logo-version{font-size:0.6rem;font-family:var(--font-mono);background:var(--indigo-dim);color:var(--indigo-lt);padding:2px 7px;border-radius:20px;margin-left:4px}
+.header-center{flex:1;padding:0 24px}
+.header-search{
+  max-width:320px;display:flex;align-items:center;gap:8px;
+  background:var(--bg2);border:1px solid var(--border);
+  border-radius:var(--radius);padding:7px 12px;cursor:text;
+  transition:border-color 0.2s,box-shadow 0.2s;
+}
+.header-search:focus-within{border-color:var(--indigo-lt);box-shadow:0 0 0 3px var(--indigo-dim)}
+.header-search input{background:none;border:none;outline:none;font-family:var(--font-body);font-size:0.82rem;color:var(--ink);width:100%}
+.header-search input::placeholder{color:var(--muted2)}
+.search-icon{color:var(--muted2);font-size:0.9rem;flex-shrink:0}
+.kbd{font-family:var(--font-mono);font-size:0.6rem;background:var(--bg3);border:1px solid var(--border2);border-radius:4px;padding:1px 5px;color:var(--muted);flex-shrink:0}
+.header-actions{display:flex;align-items:center;gap:8px}
+.header-btn{
+  width:34px;height:34px;border-radius:var(--radius);border:1px solid var(--border);
+  background:var(--surface2);cursor:pointer;display:flex;align-items:center;justify-content:center;
+  font-size:0.9rem;color:var(--muted);transition:all 0.2s;
+}
+.header-btn:hover{background:var(--bg3);color:var(--ink);border-color:var(--border2)}
+.npm-badge{
+  display:flex;align-items:center;gap:6px;padding:6px 12px;
+  background:var(--indigo-dim);border:1px solid rgba(79,70,229,0.2);
+  border-radius:var(--radius);font-family:var(--font-mono);font-size:0.68rem;color:var(--indigo-lt);
+  cursor:pointer;transition:all 0.2s;white-space:nowrap;
+}
+.npm-badge:hover{background:var(--indigo-lt);color:white}
+
+/* ── SIDEBAR ── */
+.sidebar{
+  position:fixed;top:var(--header-h);left:0;bottom:0;z-index:100;
+  width:var(--nav-w);background:var(--surface);border-right:1px solid var(--border);
+  overflow-y:auto;padding:16px 0 40px;
+}
+.nav-section{margin-bottom:4px}
+.nav-section-label{
+  font-size:0.65rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;
+  color:var(--muted2);padding:10px 20px 6px;
+}
+.nav-item{
+  display:flex;align-items:center;gap:10px;
+  padding:7px 20px;cursor:pointer;border-radius:0;
+  font-size:0.82rem;font-weight:400;color:var(--ink2);
+  transition:background 0.15s,color 0.15s;
+  position:relative;text-decoration:none;
+}
+.nav-item:hover{background:var(--bg2);color:var(--ink)}
+.nav-item.active{background:var(--indigo-dim);color:var(--indigo-lt);font-weight:500}
+.nav-item.active::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--indigo-lt);border-radius:0 2px 2px 0}
+.nav-icon{font-size:0.9rem;width:18px;text-align:center;flex-shrink:0}
+.nav-badge-count{margin-left:auto;font-size:0.6rem;font-family:var(--font-mono);background:var(--bg3);color:var(--muted);padding:1px 6px;border-radius:10px}
+.nav-new{margin-left:auto;font-size:0.58rem;background:var(--emerald-dim);color:var(--emerald);padding:1px 6px;border-radius:10px;font-family:var(--font-mono)}
+
+/* ── MAIN ── */
+.main{margin-left:var(--nav-w);padding-top:var(--header-h);min-height:100vh}
+.content-area{max-width:900px;margin:0 auto;padding:48px 48px 100px}
+
+/* ── PAGE SECTIONS ── */
+.page-section{display:none}
+.page-section.active{display:block;animation:fadeIn 0.3s var(--ease)}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── SECTION HEADERS ── */
+.section-eyebrow{font-size:0.68rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--indigo-lt);margin-bottom:10px}
+.section-title{font-family:var(--font-display);font-size:clamp(1.8rem,3vw,2.4rem);font-weight:600;line-height:1.15;margin-bottom:12px;letter-spacing:-0.02em}
+.section-desc{font-size:0.9rem;color:var(--muted);line-height:1.75;max-width:580px;margin-bottom:32px}
+.section-divider{border:none;border-top:1px solid var(--border);margin:48px 0}
+
+/* ── COMPONENT BLOCK ── */
+.component-block{margin-bottom:48px}
+.block-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:12px}
+.block-title{font-family:var(--font-display);font-size:1.1rem;font-weight:600;letter-spacing:-0.01em}
+.block-desc{font-size:0.82rem;color:var(--muted);margin-top:4px;line-height:1.6}
+.block-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.block-tag{font-size:0.62rem;font-family:var(--font-mono);padding:2px 8px;border-radius:20px;border:1px solid var(--border2);color:var(--muted)}
+
+/* ── PREVIEW + CODE TABS ── */
+.preview-code{border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;background:var(--surface)}
+.tabs-bar{display:flex;align-items:center;justify-content:space-between;padding:0 16px;border-bottom:1px solid var(--border);background:var(--surface2)}
+.tabs-left{display:flex}
+.tab-btn{
+  padding:11px 16px;font-size:0.75rem;font-weight:500;color:var(--muted);
+  cursor:pointer;border-bottom:2px solid transparent;transition:all 0.2s;
+  background:none;border-top:none;border-left:none;border-right:none;
+  font-family:var(--font-body);
+}
+.tab-btn.active{color:var(--indigo-lt);border-bottom-color:var(--indigo-lt)}
+.tab-btn:hover:not(.active){color:var(--ink)}
+.copy-btn{
+  font-size:0.7rem;font-family:var(--font-mono);padding:5px 12px;
+  border:1px solid var(--border2);border-radius:6px;
+  background:var(--surface);color:var(--muted);cursor:pointer;
+  transition:all 0.2s;display:flex;align-items:center;gap:5px;
+}
+.copy-btn:hover{background:var(--indigo-dim);border-color:rgba(79,70,229,0.3);color:var(--indigo-lt)}
+.copy-btn.copied{background:var(--emerald-dim);border-color:rgba(5,150,105,0.3);color:var(--emerald)}
+.preview-pane{
+  padding:40px 32px;background:var(--bg2);
+  display:flex;flex-wrap:wrap;gap:14px;align-items:center;min-height:100px;
+}
+.preview-pane.column{flex-direction:column;align-items:flex-start}
+.preview-pane.center{justify-content:center}
+.code-pane{
+  display:none;padding:20px 24px;
+  background:var(--ink);overflow-x:auto;
+}
+.code-pane.active{display:block}
+.code-pane pre{font-family:var(--font-mono);font-size:0.78rem;line-height:1.7;color:#e2e8f0;white-space:pre;margin:0}
+.code-c-keyword{color:#c084fc}
+.code-c-string{color:#86efac}
+.code-c-comment{color:#64748b}
+.code-c-attr{color:#7dd3fc}
+.code-c-value{color:#fca5a5}
+.code-c-tag{color:#f9a8d4}
+
+/* ── PROPS TABLE ── */
+.props-table{width:100%;border-collapse:collapse;font-size:0.8rem;margin-top:20px}
+.props-table th{text-align:left;padding:10px 14px;background:var(--bg3);color:var(--muted);font-weight:500;font-size:0.68rem;letter-spacing:0.06em;text-transform:uppercase;border-bottom:1px solid var(--border)}
+.props-table td{padding:10px 14px;border-bottom:1px solid var(--border);color:var(--ink2)}
+.props-table tr:last-child td{border-bottom:none}
+.props-table tr:hover td{background:var(--bg2)}
+.prop-name{font-family:var(--font-mono);font-size:0.78rem;color:var(--indigo-lt)}
+.prop-type{font-family:var(--font-mono);font-size:0.72rem;color:var(--violet)}
+.prop-default{font-family:var(--font-mono);font-size:0.72rem;color:var(--muted)}
+.prop-required{font-size:0.6rem;background:var(--rose-dim);color:var(--rose);padding:1px 6px;border-radius:10px;font-family:var(--font-mono)}
+
+/* ══════════════════
+   THE ACTUAL COMPONENTS
+══════════════════ */
+
+/* BUTTONS */
+.prism-btn{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:9px 18px;border-radius:var(--radius);border:none;
+  font-family:var(--font-body);font-size:0.82rem;font-weight:500;
+  cursor:pointer;transition:all 0.2s var(--ease);line-height:1;
+  text-decoration:none;position:relative;overflow:hidden;
+  white-space:nowrap;
+}
+.prism-btn:focus-visible{outline:2px solid var(--indigo-lt);outline-offset:2px}
+.prism-btn:active{transform:scale(0.97)}
+.prism-btn::after{content:'';position:absolute;inset:0;background:rgba(255,255,255,0);transition:background 0.15s}
+.prism-btn:hover::after{background:rgba(255,255,255,0.08)}
+
+.btn-primary{background:var(--indigo-lt);color:white;box-shadow:0 1px 3px rgba(79,70,229,0.25),0 0 0 0 rgba(79,70,229,0)}
+.btn-primary:hover{background:var(--indigo);box-shadow:0 4px 12px rgba(79,70,229,0.35)}
+.btn-secondary{background:var(--surface);color:var(--ink);border:1px solid var(--border2)!important;box-shadow:var(--shadow)}
+.btn-secondary:hover{background:var(--bg2);border-color:var(--border2)!important}
+.btn-ghost{background:transparent;color:var(--indigo-lt)}
+.btn-ghost:hover{background:var(--indigo-dim)}
+.btn-danger{background:var(--rose);color:white}
+.btn-danger:hover{background:#be123c;box-shadow:0 4px 12px rgba(225,29,72,0.3)}
+.btn-success{background:var(--emerald);color:white}
+.btn-success:hover{background:#047857;box-shadow:0 4px 12px rgba(5,150,105,0.3)}
+.btn-outline{background:transparent;color:var(--indigo-lt);border:1.5px solid var(--indigo-lt)!important}
+.btn-outline:hover{background:var(--indigo-dim)}
+
+.btn-sm{padding:6px 12px;font-size:0.75rem;border-radius:6px}
+.btn-md{padding:9px 18px;font-size:0.82rem}
+.btn-lg{padding:12px 24px;font-size:0.9rem}
+.btn-xl{padding:15px 32px;font-size:0.95rem;border-radius:10px}
+.btn-icon-only{width:36px;height:36px;padding:0;justify-content:center}
+.btn-icon-only.btn-sm{width:30px;height:30px}
+.btn-icon-only.btn-lg{width:44px;height:44px}
+.btn-loading{opacity:0.7;pointer-events:none}
+.btn-loading .btn-icon{animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.btn-disabled,button:disabled{opacity:0.45;pointer-events:none!important;cursor:not-allowed!important}
+
+/* BADGES */
+.prism-badge{
+  display:inline-flex;align-items:center;gap:4px;
+  padding:3px 9px;border-radius:20px;
+  font-size:0.65rem;font-weight:600;font-family:var(--font-body);letter-spacing:0.02em;
+  line-height:1;white-space:nowrap;
+}
+.badge-default{background:var(--bg3);color:var(--ink2);border:1px solid var(--border)}
+.badge-primary{background:var(--indigo-dim);color:var(--indigo-lt);border:1px solid rgba(79,70,229,0.2)}
+.badge-success{background:var(--emerald-dim);color:var(--emerald);border:1px solid rgba(5,150,105,0.2)}
+.badge-warning{background:var(--amber-dim);color:var(--amber);border:1px solid rgba(217,119,6,0.2)}
+.badge-danger{background:var(--rose-dim);color:var(--rose);border:1px solid rgba(225,29,72,0.2)}
+.badge-info{background:var(--sky-dim);color:var(--sky);border:1px solid rgba(2,132,199,0.2)}
+.badge-dot::before{content:'';width:5px;height:5px;border-radius:50%;background:currentColor;display:inline-block}
+
+/* INPUTS */
+.prism-input-group{display:flex;flex-direction:column;gap:6px;width:100%}
+.prism-label{font-size:0.78rem;font-weight:500;color:var(--ink2);display:flex;align-items:center;gap:6px}
+.label-required{color:var(--rose);font-size:0.8rem}
+.prism-input-wrap{position:relative;display:flex;align-items:center}
+.prism-input{
+  width:100%;padding:9px 13px;
+  background:var(--surface);border:1.5px solid var(--border2);
+  border-radius:var(--radius);color:var(--ink);
+  font-family:var(--font-body);font-size:0.85rem;
+  transition:border-color 0.2s,box-shadow 0.2s;outline:none;
+}
+.prism-input::placeholder{color:var(--muted2)}
+.prism-input:focus{border-color:var(--indigo-lt);box-shadow:0 0 0 3px var(--indigo-dim)}
+.prism-input.input-error{border-color:var(--rose)}
+.prism-input.input-error:focus{box-shadow:0 0 0 3px var(--rose-dim)}
+.prism-input.input-success{border-color:var(--emerald)}
+.prism-input.input-success:focus{box-shadow:0 0 0 3px var(--emerald-dim)}
+.prism-input:disabled{opacity:0.5;cursor:not-allowed;background:var(--bg3)}
+.input-prefix,.input-suffix{
+  position:absolute;color:var(--muted);font-size:0.85rem;
+  pointer-events:none;
+}
+.input-prefix{left:12px}
+.input-suffix{right:12px}
+.has-prefix .prism-input{padding-left:34px}
+.has-suffix .prism-input{padding-right:34px}
+.helper-text{font-size:0.72rem;color:var(--muted)}
+.error-text{font-size:0.72rem;color:var(--rose);display:flex;align-items:center;gap:4px}
+.prism-textarea{resize:vertical;min-height:90px;padding:10px 13px}
+
+/* SELECT */
+.prism-select{
+  appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%237a7568'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 12px center;padding-right:32px;cursor:pointer;
+}
+
+/* CARDS */
+.prism-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius-lg);overflow:hidden;
+  box-shadow:var(--shadow);transition:box-shadow 0.3s,transform 0.3s;
+}
+.prism-card:hover{box-shadow:var(--shadow-md);transform:translateY(-2px)}
+.card-header{padding:18px 20px 0}
+.card-image{width:100%;height:140px;object-fit:cover;background:linear-gradient(135deg,var(--bg3),var(--bg2));display:flex;align-items:center;justify-content:center;color:var(--muted2);font-size:0.8rem}
+.card-body{padding:16px 20px}
+.card-title{font-family:var(--font-display);font-size:1rem;font-weight:600;margin-bottom:6px;color:var(--ink)}
+.card-subtitle{font-size:0.75rem;color:var(--muted);margin-bottom:10px}
+.card-text{font-size:0.83rem;color:var(--ink2);line-height:1.65}
+.card-footer{padding:12px 20px 16px;display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--border);margin-top:12px}
+.card-stats{display:flex;gap:16px}
+.card-stat{font-size:0.72rem;color:var(--muted);display:flex;align-items:center;gap:4px}
+
+/* ALERTS */
+.prism-alert{
+  display:flex;align-items:flex-start;gap:12px;
+  padding:14px 16px;border-radius:var(--radius);
+  border-left:3px solid currentColor;font-size:0.83rem;line-height:1.55;
+}
+.alert-icon{font-size:1rem;flex-shrink:0;margin-top:1px}
+.alert-content{flex:1}
+.alert-title{font-weight:600;margin-bottom:3px;font-size:0.82rem}
+.alert-desc{font-size:0.79rem;opacity:0.85}
+.alert-close{background:none;border:none;cursor:pointer;font-size:1rem;opacity:0.5;margin-left:auto;padding:0 0 0 8px;color:inherit;transition:opacity 0.2s;flex-shrink:0}
+.alert-close:hover{opacity:1}
+.alert-info{background:var(--sky-dim);color:var(--sky);border-color:var(--sky)}
+.alert-success{background:var(--emerald-dim);color:var(--emerald);border-color:var(--emerald)}
+.alert-warning{background:var(--amber-dim);color:var(--amber);border-color:var(--amber)}
+.alert-error{background:var(--rose-dim);color:var(--rose);border-color:var(--rose)}
+
+/* TOGGLE/SWITCH */
+.prism-toggle-wrap{display:flex;align-items:center;gap:10px;cursor:pointer;user-select:none}
+.prism-toggle{
+  position:relative;width:44px;height:24px;
+  background:var(--border2);border-radius:12px;
+  transition:background 0.25s;flex-shrink:0;
+  border:none;cursor:pointer;padding:0;
+}
+.prism-toggle::after{
+  content:'';position:absolute;top:3px;left:3px;
+  width:18px;height:18px;border-radius:50%;
+  background:white;box-shadow:0 1px 3px rgba(0,0,0,0.2);
+  transition:transform 0.25s var(--ease);
+}
+.prism-toggle[aria-checked="true"]{background:var(--indigo-lt)}
+.prism-toggle[aria-checked="true"]::after{transform:translateX(20px)}
+.prism-toggle.toggle-sm{width:36px;height:20px}
+.prism-toggle.toggle-sm::after{width:14px;height:14px;top:3px;left:3px}
+.prism-toggle.toggle-sm[aria-checked="true"]::after{transform:translateX(16px)}
+.prism-toggle.toggle-success[aria-checked="true"]{background:var(--emerald)}
+.prism-toggle.toggle-danger[aria-checked="true"]{background:var(--rose)}
+.toggle-label{font-size:0.83rem;color:var(--ink2)}
+
+/* CHECKBOX */
+.prism-checkbox-wrap{display:flex;align-items:center;gap:9px;cursor:pointer;user-select:none}
+.prism-checkbox{
+  width:18px;height:18px;border-radius:5px;
+  border:1.5px solid var(--border2);background:var(--surface);
+  appearance:none;cursor:pointer;position:relative;flex-shrink:0;
+  transition:all 0.2s;
+}
+.prism-checkbox:checked{background:var(--indigo-lt);border-color:var(--indigo-lt)}
+.prism-checkbox:checked::after{content:'✓';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:white;font-size:11px;font-weight:700}
+.prism-checkbox:focus-visible{outline:2px solid var(--indigo-lt);outline-offset:2px}
+.checkbox-label{font-size:0.83rem;color:var(--ink2)}
+
+/* RADIO */
+.prism-radio-wrap{display:flex;align-items:center;gap:9px;cursor:pointer;user-select:none}
+.prism-radio{
+  width:18px;height:18px;border-radius:50%;
+  border:1.5px solid var(--border2);background:var(--surface);
+  appearance:none;cursor:pointer;position:relative;
+  transition:all 0.2s;flex-shrink:0;
+}
+.prism-radio:checked{border-color:var(--indigo-lt);border-width:5px;background:var(--indigo-lt)}
+.prism-radio:focus-visible{outline:2px solid var(--indigo-lt);outline-offset:2px}
+
+/* PROGRESS */
+.prism-progress-wrap{width:100%}
+.progress-header{display:flex;justify-content:space-between;margin-bottom:7px;font-size:0.75rem;color:var(--muted)}
+.prism-progress{
+  height:8px;background:var(--bg3);border-radius:4px;overflow:hidden;
+}
+.progress-bar{
+  height:100%;border-radius:4px;
+  background:linear-gradient(90deg,var(--indigo-lt),var(--violet));
+  transition:width 1s var(--ease);
+  position:relative;overflow:hidden;
+}
+.progress-bar::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(90deg,transparent 0%,rgba(255,255,255,0.25) 50%,transparent 100%);
+  animation:shimmer-progress 2s infinite;
+}
+@keyframes shimmer-progress{0%{transform:translateX(-100%)}100%{transform:translateX(200%)}}
+.progress-sm .prism-progress{height:4px}
+.progress-lg .prism-progress{height:12px}
+.progress-success .progress-bar{background:var(--emerald)}
+.progress-danger .progress-bar{background:var(--rose)}
+.progress-amber .progress-bar{background:var(--amber)}
+
+/* AVATAR */
+.prism-avatar{
+  border-radius:50%;overflow:hidden;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:600;font-family:var(--font-body);position:relative;
+}
+.avatar-xs{width:24px;height:24px;font-size:0.6rem}
+.avatar-sm{width:32px;height:32px;font-size:0.72rem}
+.avatar-md{width:44px;height:44px;font-size:0.9rem}
+.avatar-lg{width:56px;height:56px;font-size:1.1rem}
+.avatar-xl{width:72px;height:72px;font-size:1.3rem}
+.avatar-square{border-radius:var(--radius)}
+.avatar-initials{background:linear-gradient(135deg,var(--indigo-lt),var(--violet));color:white}
+.avatar-img{width:100%;height:100%;object-fit:cover}
+.avatar-group{display:flex}
+.avatar-group .prism-avatar{margin-left:-10px;border:2px solid var(--surface)}
+.avatar-group .prism-avatar:first-child{margin-left:0}
+.avatar-status{position:relative}
+.avatar-status::after{
+  content:'';position:absolute;bottom:1px;right:1px;
+  width:10px;height:10px;border-radius:50%;border:2px solid var(--surface);
+}
+.status-online::after{background:var(--emerald)}
+.status-away::after{background:var(--amber)}
+.status-busy::after{background:var(--rose)}
+.status-offline::after{background:var(--muted2)}
+
+/* TOOLTIP */
+.prism-tooltip-wrap{position:relative;display:inline-flex}
+.prism-tooltip{
+  position:absolute;z-index:500;
+  background:var(--ink);color:var(--bg);
+  font-size:0.72rem;padding:5px 10px;border-radius:6px;
+  white-space:nowrap;pointer-events:none;
+  opacity:0;transform:translateY(4px);
+  transition:opacity 0.2s,transform 0.2s;
+  box-shadow:var(--shadow-md);
+  font-family:var(--font-body);
+}
+.tt-top{bottom:calc(100% + 7px);left:50%;transform:translateX(-50%) translateY(4px)}
+.tt-bottom{top:calc(100% + 7px);left:50%;transform:translateX(-50%) translateY(-4px)}
+.tt-left{right:calc(100% + 7px);top:50%;transform:translateY(-50%) translateX(4px)}
+.tt-right{left:calc(100% + 7px);top:50%;transform:translateY(-50%) translateX(-4px)}
+.prism-tooltip::after{content:'';position:absolute;border:4px solid transparent}
+.tt-top::after{top:100%;left:50%;transform:translateX(-50%);border-top-color:var(--ink)}
+.tt-bottom::after{bottom:100%;left:50%;transform:translateX(-50%);border-bottom-color:var(--ink)}
+.tt-left::after{left:100%;top:50%;transform:translateY(-50%);border-left-color:var(--ink)}
+.tt-right::after{right:100%;top:50%;transform:translateY(-50%);border-right-color:var(--ink)}
+.prism-tooltip-wrap:hover .prism-tooltip{opacity:1}
+.prism-tooltip-wrap:hover .tt-top{transform:translateX(-50%) translateY(0)}
+.prism-tooltip-wrap:hover .tt-bottom{transform:translateX(-50%) translateY(0)}
+.prism-tooltip-wrap:hover .tt-left{transform:translateY(-50%) translateX(0)}
+.prism-tooltip-wrap:hover .tt-right{transform:translateY(-50%) translateX(0)}
+
+/* MODAL */
+.modal-overlay{
+  position:fixed;inset:0;z-index:1000;
+  background:rgba(0,0,0,0.45);backdrop-filter:blur(4px);
+  display:flex;align-items:center;justify-content:center;padding:24px;
+  opacity:0;pointer-events:none;transition:opacity 0.2s;
+}
+.modal-overlay.open{opacity:1;pointer-events:all}
+.prism-modal{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius-lg);box-shadow:var(--shadow-lg);
+  width:100%;max-width:480px;
+  transform:scale(0.95) translateY(12px);
+  transition:transform 0.25s var(--ease);
+  overflow:hidden;
+}
+.modal-overlay.open .prism-modal{transform:scale(1) translateY(0)}
+.modal-header{
+  padding:20px 24px 0;
+  display:flex;align-items:flex-start;justify-content:space-between;
+}
+.modal-title{font-family:var(--font-display);font-size:1.15rem;font-weight:600}
+.modal-subtitle{font-size:0.78rem;color:var(--muted);margin-top:3px}
+.modal-close-btn{
+  background:none;border:none;cursor:pointer;color:var(--muted);
+  font-size:1.1rem;padding:4px;border-radius:6px;transition:all 0.2s;
+  line-height:1;margin-top:-2px;
+}
+.modal-close-btn:hover{background:var(--bg2);color:var(--ink)}
+.modal-body{padding:16px 24px}
+.modal-footer{padding:12px 24px 20px;display:flex;justify-content:flex-end;gap:10px;border-top:1px solid var(--border)}
+
+/* DROPDOWN */
+.prism-dropdown{position:relative;display:inline-block}
+.dropdown-menu{
+  position:absolute;top:calc(100% + 6px);left:0;z-index:300;
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius-lg);box-shadow:var(--shadow-lg);
+  min-width:200px;padding:6px;
+  opacity:0;pointer-events:none;transform:translateY(-6px) scale(0.97);
+  transition:all 0.2s var(--ease);transform-origin:top left;
+}
+.dropdown-menu.open{opacity:1;pointer-events:all;transform:translateY(0) scale(1)}
+.dd-item{
+  display:flex;align-items:center;gap:10px;
+  padding:8px 10px;border-radius:var(--radius);
+  font-size:0.83rem;color:var(--ink2);cursor:pointer;
+  transition:background 0.15s;
+}
+.dd-item:hover{background:var(--bg2);color:var(--ink)}
+.dd-item.danger:hover{background:var(--rose-dim);color:var(--rose)}
+.dd-icon{font-size:0.9rem;width:18px;text-align:center;flex-shrink:0}
+.dd-divider{border:none;border-top:1px solid var(--border);margin:4px 0}
+.dd-label{font-size:0.62rem;padding:6px 10px 2px;color:var(--muted2);font-weight:600;letter-spacing:0.08em;text-transform:uppercase}
+
+/* BREADCRUMB */
+.prism-breadcrumb{display:flex;align-items:center;flex-wrap:wrap;gap:4px;font-size:0.8rem}
+.bc-item{color:var(--muted);cursor:pointer;padding:2px 4px;border-radius:4px;transition:color 0.2s}
+.bc-item:hover{color:var(--indigo-lt)}
+.bc-item.current{color:var(--ink);font-weight:500;cursor:default}
+.bc-sep{color:var(--muted2);font-size:0.7rem}
+
+/* SPINNER */
+.prism-spinner{
+  border:2.5px solid var(--border);
+  border-top-color:var(--indigo-lt);
+  border-radius:50%;animation:spin 0.8s linear infinite;
+  flex-shrink:0;
+}
+.spinner-sm{width:18px;height:18px}
+.spinner-md{width:28px;height:28px}
+.spinner-lg{width:40px;height:40px}
+.spinner-success{border-top-color:var(--emerald)}
+.spinner-danger{border-top-color:var(--rose)}
+
+/* TABS (component) */
+.prism-tabs{border-bottom:1px solid var(--border);display:flex;gap:0}
+.p-tab{
+  padding:9px 18px;font-size:0.82rem;font-weight:500;color:var(--muted);
+  cursor:pointer;border-bottom:2px solid transparent;transition:all 0.2s;
+  background:none;border-top:none;border-left:none;border-right:none;
+  font-family:var(--font-body);
+}
+.p-tab.active{color:var(--indigo-lt);border-bottom-color:var(--indigo-lt)}
+.p-tab:hover:not(.active){color:var(--ink);background:var(--bg2)}
+.p-tab-content{padding:20px 0}
+
+/* SKELETON */
+@keyframes sk-shimmer{0%{background-position:-600px 0}100%{background-position:600px 0}}
+.prism-skeleton{
+  background:linear-gradient(90deg,var(--bg3) 25%,var(--bg2) 50%,var(--bg3) 75%);
+  background-size:600px 100%;animation:sk-shimmer 1.6s infinite;border-radius:6px;
+}
+
+/* CHIP/TAG */
+.prism-chip{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:5px 12px;border-radius:20px;font-size:0.78rem;font-weight:500;
+  background:var(--bg3);color:var(--ink2);border:1px solid var(--border);
+  cursor:default;transition:all 0.2s;
+}
+.prism-chip.removable{cursor:pointer}
+.prism-chip.removable:hover{background:var(--rose-dim);border-color:rgba(225,29,72,0.2);color:var(--rose)}
+.chip-remove{font-size:0.7rem;opacity:0.6;transition:opacity 0.2s;background:none;border:none;cursor:pointer;color:inherit;padding:0;line-height:1}
+.chip-remove:hover{opacity:1}
+
+/* COLOR PALETTE */
+.color-swatches{display:flex;flex-wrap:wrap;gap:10px}
+.color-swatch{
+  width:72px;text-align:center;
+  font-size:0.68rem;color:var(--muted);
+}
+.swatch-color{
+  width:100%;height:48px;border-radius:var(--radius);
+  margin-bottom:6px;border:1px solid var(--border);
+}
+
+/* INSTALL BLOCK */
+.install-block{
+  background:var(--ink);border-radius:var(--radius-lg);padding:16px 20px;
+  font-family:var(--font-mono);font-size:0.82rem;color:#e2e8f0;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  margin-bottom:12px;
+}
+.install-prompt{color:var(--violet);margin-right:6px}
+
+/* OVERVIEW HERO */
+.overview-hero{
+  background:linear-gradient(135deg,var(--indigo-dim) 0%,var(--violet-dim) 100%);
+  border:1px solid rgba(79,70,229,0.15);border-radius:var(--radius-lg);
+  padding:clamp(28px,4vw,48px);margin-bottom:40px;
+  position:relative;overflow:hidden;
+}
+.overview-hero::before{
+  content:'';position:absolute;top:-60px;right:-60px;
+  width:200px;height:200px;border-radius:50%;
+  background:radial-gradient(circle,rgba(79,70,229,0.15),transparent);
+}
+.overview-hero h1{font-family:var(--font-display);font-size:clamp(2rem,4vw,3rem);font-weight:600;letter-spacing:-0.03em;line-height:1.1;margin-bottom:12px}
+.overview-hero h1 span{background:linear-gradient(135deg,var(--indigo-lt),var(--violet));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.overview-hero p{font-size:0.9rem;color:var(--muted);max-width:500px;line-height:1.7;margin-bottom:24px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+.stats-row{display:flex;gap:clamp(20px,3vw,40px);flex-wrap:wrap;margin-top:32px;padding-top:28px;border-top:1px solid rgba(79,70,229,0.15)}
+.stat-item{text-align:left}
+.stat-n{font-family:var(--font-display);font-size:1.8rem;font-weight:600;color:var(--indigo-lt);line-height:1}
+.stat-l{font-size:0.72rem;color:var(--muted);margin-top:4px}
+
+/* FEATURE GRID */
+.feature-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin-top:32px}
+.feature-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);
+  padding:20px;transition:border-color 0.3s,box-shadow 0.3s;
+}
+.feature-card:hover{border-color:rgba(79,70,229,0.3);box-shadow:0 4px 16px rgba(79,70,229,0.06)}
+.feature-icon{width:36px;height:36px;border-radius:var(--radius);background:var(--indigo-dim);display:flex;align-items:center;justify-content:center;font-size:1rem;margin-bottom:12px}
+.feature-title{font-weight:600;font-size:0.85rem;margin-bottom:6px}
+.feature-desc{font-size:0.78rem;color:var(--muted);line-height:1.6}
+
+/* TYPOGRAPHY SHOWCASE */
+.type-row{padding:16px 0;border-bottom:1px solid var(--border);display:flex;align-items:baseline;gap:16px}
+.type-row:last-child{border-bottom:none}
+.type-meta{min-width:120px;font-size:0.7rem;font-family:var(--font-mono);color:var(--muted)}
+.type-sample{flex:1}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  :root{--nav-w:0px}
+  .sidebar{transform:translateX(-268px);width:268px;transition:transform 0.3s var(--ease)}
+  .sidebar.mobile-open{transform:translateX(0)}
+  .main{margin-left:0}
+  .content-area{padding:24px 20px 80px}
+  .header-logo{width:auto;border-right:none;padding:0 16px}
+  .logo-text,.logo-version{display:none}
+  .header-center{display:none}
+  .form-row{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- MODAL (global) -->
+<div class="modal-overlay" id="demoModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="prism-modal">
+    <div class="modal-header">
+      <div>
+        <div class="modal-title" id="modalTitle">Confirm Action</div>
+        <div class="modal-subtitle">This action cannot be undone.</div>
+      </div>
+      <button class="modal-close-btn" onclick="closeModal()" aria-label="Close dialog">✕</button>
+    </div>
+    <div class="modal-body">
+      <p style="font-size:0.85rem;color:var(--muted);line-height:1.7">Are you sure you want to delete this item? All associated data will be permanently removed from our servers.</p>
+      <div class="prism-alert alert-warning" style="margin-top:14px">
+        <span class="alert-icon">⚠</span>
+        <div class="alert-content">
+          <div class="alert-title">Warning</div>
+          <div class="alert-desc">This will affect 3 connected records.</div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="prism-btn btn-secondary btn-sm" onclick="closeModal()">Cancel</button>
+      <button class="prism-btn btn-danger btn-sm" onclick="closeModal()">Delete</button>
+    </div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header class="top-header" role="banner">
+  <div class="header-logo">
+    <div class="logo-mark" aria-hidden="true">P</div>
+    <span class="logo-text">Prism UI</span>
+    <span class="logo-version" aria-label="version 1.0.0">v1.0.0</span>
+  </div>
+  <div class="header-center">
+    <div class="header-search" role="search">
+      <span class="search-icon" aria-hidden="true">⌕</span>
+      <input type="search" placeholder="Search components..." aria-label="Search components"/>
+      <span class="kbd" aria-hidden="true">⌘K</span>
+    </div>
+  </div>
+  <div class="header-actions">
+    <button class="header-btn" id="themeToggle" aria-label="Toggle dark mode" title="Toggle theme">🌙</button>
+    <div class="npm-badge" onclick="copyInstall()" aria-label="Copy npm install command" role="button" tabindex="0">
+      <span aria-hidden="true">⬡</span> npm install prism-ui
+    </div>
+  </div>
+</header>
+
+<!-- SIDEBAR -->
+<nav class="sidebar" role="navigation" aria-label="Component navigation">
+  <div class="nav-section">
+    <div class="nav-section-label">Getting Started</div>
+    <div class="nav-item active" data-page="overview" role="link" tabindex="0"><span class="nav-icon" aria-hidden="true">⊞</span> Overview</div>
+    <div class="nav-item" data-page="install" role="link" tabindex="0"><span class="nav-icon" aria-hidden="true">↓</span> Installation</div>
+    <div class="nav-item" data-page="tokens" role="link" tabindex="0"><span class="nav-icon" aria-hidden="true">◈</span> Design Tokens</div>
+  </div>
+  <div class="nav-section">
+    <div class="nav-section-label">Foundation</div>
+    <div class="nav-item" data-page="colors" role="link" tabindex="0"><span class="nav-icon" aria-hidden="true">●</span> Colors</div>
+    <div class="nav-item" data-page="typography" role="link" tabindex="0"><span class="nav-icon" aria-hidden="true">T</span> Typography</div>
+  </div>
+  <div class="nav-section">
+    <div class="nav-section-label">Components</div>
+    <div class="nav-item" data-page="buttons" role="link" tabindex="0"><span class="nav-icon" aria-hidden="true">▣</span> Button <span class="nav-badge-count">8</span></div>
+    <div class="nav-item" data-page="badges" role="link" tabindex="0"><span class="nav-icon" aria-hidden="true">◉</span> Badge</div>
+    <div class="nav-item" data-page="inputs" role="link" tabindex="0"><span class="nav-icon" aria-hidden="true">☐</span> Input</div>
+    <div class="nav-item" data-page="cards" role="link" tabindex="0"><span class="nav-icon" aria-hidden="true">▭</span> Card</div>
+    <div class="nav-item" data-page="alerts" role="link" tabindex="0"><span class="nav-icon" aria-hidden="true">◬</span> Alert</div>
+    <div class="nav-item" data-page="toggle" role="link" tabindex="0"><span class="nav-icon" aria-hidden="true">◑</span> Toggle & Checkbox</div>
+    <div class="nav-item" data-page="progress" role="link" tabindex="0"><span class="nav-icon" aria-hidden="true">▬</span> Progress</div>
+    <div class="nav-item" data-page="avatar" role="link" tabindex="0"><span class="nav-icon" aria-hidden="true">◯</span> Avatar</div>
+    <div class="nav-item" data-page="modal" role="link" tabindex="0"><span class="nav-icon" aria-hidden="true">⬜</span> Modal</div>
+    <div class="nav-item" data-page="tooltip" role="link" tabindex="0"><span class="nav-icon" aria-hidden="true">◱</span> Tooltip</div>
+    <div class="nav-item" data-page="dropdown" role="link" tabindex="0"><span class="nav-icon" aria-hidden="true">▾</span> Dropdown <span class="nav-new">NEW</span></div>
+    <div class="nav-item" data-page="misc" role="link" tabindex="0"><span class="nav-icon" aria-hidden="true">⊹</span> Misc Components</div>
+  </div>
+</nav>
+
+<!-- MAIN CONTENT -->
+<main class="main" id="main" role="main">
+<div class="content-area">
+
+<!-- ════ OVERVIEW ════ -->
+<section class="page-section active" id="page-overview" aria-label="Overview">
+  <div class="overview-hero">
+    <div class="section-eyebrow">Component Library · v1.0.0</div>
+    <h1>Build faster with<br/><span>Prism UI</span></h1>
+    <p>A fully accessible, customizable component library built with semantic HTML, CSS custom properties, and vanilla JavaScript. Zero dependencies, full control.</p>
+    <div class="hero-actions">
+      <button class="prism-btn btn-primary" onclick="navigate('install')">Get Started →</button>
+      <button class="prism-btn btn-secondary" onclick="navigate('buttons')">View Components</button>
+    </div>
+    <div class="stats-row">
+      <div class="stat-item"><div class="stat-n">32+</div><div class="stat-l">Components</div></div>
+      <div class="stat-item"><div class="stat-n">WCAG</div><div class="stat-l">AA Compliant</div></div>
+      <div class="stat-item"><div class="stat-n">0</div><div class="stat-l">Dependencies</div></div>
+      <div class="stat-item"><div class="stat-n">CSS</div><div class="stat-l">Custom Props</div></div>
+    </div>
+  </div>
+  <div class="feature-grid">
+    <div class="feature-card"><div class="feature-icon" aria-hidden="true">♿</div><div class="feature-title">Accessible First</div><div class="feature-desc">Full ARIA support, keyboard navigation, and screen reader compatibility out of the box.</div></div>
+    <div class="feature-card"><div class="feature-icon" aria-hidden="true">🎨</div><div class="feature-title">Themeable</div><div class="feature-desc">Built on CSS custom properties. Override any token to match your brand instantly.</div></div>
+    <div class="feature-card"><div class="feature-icon" aria-hidden="true">⚡</div><div class="feature-title">Lightweight</div><div class="feature-desc">Zero runtime dependencies. Tree-shakeable imports. Only load what you use.</div></div>
+    <div class="feature-card"><div class="feature-icon" aria-hidden="true">🌙</div><div class="feature-title">Dark Mode</div><div class="feature-desc">Built-in light and dark themes with a single class toggle on the root element.</div></div>
+    <div class="feature-card"><div class="feature-icon" aria-hidden="true">📱</div><div class="feature-title">Responsive</div><div class="feature-desc">Every component adapts fluidly to any screen size, from mobile to ultrawide.</div></div>
+    <div class="feature-card"><div class="feature-icon" aria-hidden="true">📦</div><div class="feature-title">NPM Package</div><div class="feature-desc">Install via npm, import individual components, or use the full bundle stylesheet.</div></div>
+  </div>
+</section>
+
+<!-- ════ INSTALLATION ════ -->
+<section class="page-section" id="page-install" aria-label="Installation">
+  <div class="section-eyebrow">Getting Started</div>
+  <h2 class="section-title">Installation</h2>
+  <p class="section-desc">Add Prism UI to your project in seconds with your preferred package manager.</p>
+  <h3 style="font-size:0.9rem;font-weight:600;margin-bottom:12px">Via npm</h3>
+  <div class="install-block"><span><span class="install-prompt">$</span> npm install prism-ui</span><button class="copy-btn" onclick="copyText('npm install prism-ui',this)">⎘ Copy</button></div>
+  <div class="install-block"><span><span class="install-prompt">$</span> yarn add prism-ui</span><button class="copy-btn" onclick="copyText('yarn add prism-ui',this)">⎘ Copy</button></div>
+  <div class="install-block"><span><span class="install-prompt">$</span> pnpm add prism-ui</span><button class="copy-btn" onclick="copyText('pnpm add prism-ui',this)">⎘ Copy</button></div>
+  <hr class="section-divider"/>
+  <h3 style="font-size:0.9rem;font-weight:600;margin-bottom:12px">Quick Start</h3>
+  <div class="preview-code"><div class="code-pane active"><pre><span class="code-c-comment">// Import the full stylesheet</span>
+<span class="code-c-keyword">import</span> <span class="code-c-string">'prism-ui/dist/prism.css'</span>;
+
+<span class="code-c-comment">// Or import individual components</span>
+<span class="code-c-keyword">import</span> { Button, Badge, Card } <span class="code-c-keyword">from</span> <span class="code-c-string">'prism-ui'</span>;
+
+<span class="code-c-comment">// Use in your HTML</span>
+<span class="code-c-tag">&lt;button</span> <span class="code-c-attr">class</span>=<span class="code-c-string">"prism-btn btn-primary"</span><span class="code-c-tag">&gt;</span>
+  Click me
+<span class="code-c-tag">&lt;/button&gt;</span></pre></div></div>
+</section>
+
+<!-- ════ COLORS ════ -->
+<section class="page-section" id="page-colors" aria-label="Colors">
+  <div class="section-eyebrow">Foundation</div>
+  <h2 class="section-title">Colors</h2>
+  <p class="section-desc">Prism UI uses a semantic color system built on CSS custom properties. Override any token for instant theming.</p>
+  <div class="color-swatches">
+    <div class="color-swatch"><div class="swatch-color" style="background:var(--indigo-lt)"></div>Indigo</div>
+    <div class="color-swatch"><div class="swatch-color" style="background:var(--violet)"></div>Violet</div>
+    <div class="color-swatch"><div class="swatch-color" style="background:var(--emerald)"></div>Emerald</div>
+    <div class="color-swatch"><div class="swatch-color" style="background:var(--amber)"></div>Amber</div>
+    <div class="color-swatch"><div class="swatch-color" style="background:var(--rose)"></div>Rose</div>
+    <div class="color-swatch"><div class="swatch-color" style="background:var(--sky)"></div>Sky</div>
+    <div class="color-swatch"><div class="swatch-color" style="background:var(--ink)"></div>Ink</div>
+    <div class="color-swatch"><div class="swatch-color" style="background:var(--muted)"></div>Muted</div>
+    <div class="color-swatch"><div class="swatch-color" style="background:var(--surface);border:1px solid var(--border)"></div>Surface</div>
+    <div class="color-swatch"><div class="swatch-color" style="background:var(--bg3)"></div>Background</div>
+  </div>
+</section>
+
+<!-- ════ TYPOGRAPHY ════ -->
+<section class="page-section" id="page-typography" aria-label="Typography">
+  <div class="section-eyebrow">Foundation</div>
+  <h2 class="section-title">Typography</h2>
+  <p class="section-desc">Fraunces for display headings. Plus Jakarta Sans for body. JetBrains Mono for code.</p>
+  <div class="type-row"><div class="type-meta">Display / 3rem</div><div class="type-sample" style="font-family:var(--font-display);font-size:3rem;font-weight:600;line-height:1.1;letter-spacing:-0.03em">The quick brown fox</div></div>
+  <div class="type-row"><div class="type-meta">Heading 1 / 2rem</div><div class="type-sample" style="font-family:var(--font-display);font-size:2rem;font-weight:600;letter-spacing:-0.02em">Jumps over the lazy dog</div></div>
+  <div class="type-row"><div class="type-meta">Heading 2 / 1.5rem</div><div class="type-sample" style="font-family:var(--font-display);font-size:1.5rem;font-weight:600">Pack my box with five</div></div>
+  <div class="type-row"><div class="type-meta">Body Large / 1rem</div><div class="type-sample" style="font-size:1rem;line-height:1.7">Dozen liquor jugs. The five boxing wizards jump quickly.</div></div>
+  <div class="type-row"><div class="type-meta">Body / 0.875rem</div><div class="type-sample" style="font-size:0.875rem;color:var(--ink2)">How vexingly quick daft zebras jump. A gentle breeze wafted through the valley.</div></div>
+  <div class="type-row"><div class="type-meta">Small / 0.75rem</div><div class="type-sample" style="font-size:0.75rem;color:var(--muted)">The early bird catches the worm — consistency compounds over time.</div></div>
+  <div class="type-row"><div class="type-meta">Mono / 0.8rem</div><div class="type-sample" style="font-family:var(--font-mono);font-size:0.8rem;color:var(--indigo-lt)">const prism = require('prism-ui');</div></div>
+</section>
+
+<!-- ════ DESIGN TOKENS ════ -->
+<section class="page-section" id="page-tokens" aria-label="Design Tokens">
+  <div class="section-eyebrow">Getting Started</div>
+  <h2 class="section-title">Design Tokens</h2>
+  <p class="section-desc">All values are exposed as CSS custom properties. Override globally or scope to a component.</p>
+  <div class="preview-code"><div class="code-pane active"><pre><span class="code-c-comment">/* Override in your stylesheet */</span>
+<span class="code-c-tag">:root</span> {
+  <span class="code-c-attr">--indigo-lt</span>:  <span class="code-c-string">#4f46e5</span>;    <span class="code-c-comment">/* primary brand color */</span>
+  <span class="code-c-attr">--violet</span>:     <span class="code-c-string">#7c3aed</span>;    <span class="code-c-comment">/* secondary accent */</span>
+  <span class="code-c-attr">--radius</span>:     <span class="code-c-string">8px</span>;        <span class="code-c-comment">/* base border-radius */</span>
+  <span class="code-c-attr">--radius-lg</span>:  <span class="code-c-string">14px</span>;       <span class="code-c-comment">/* large radius */</span>
+  <span class="code-c-attr">--font-body</span>:  <span class="code-c-string">'Your Font'</span>, sans-serif;
+  <span class="code-c-attr">--shadow</span>:     <span class="code-c-string">0 2px 8px rgba(0,0,0,0.08)</span>;
+}</pre></div></div>
+</section>
+
+<!-- ════ BUTTONS ════ -->
+<section class="page-section" id="page-buttons" aria-label="Button components">
+  <div class="section-eyebrow">Components</div>
+  <h2 class="section-title">Button</h2>
+  <p class="section-desc">Buttons trigger actions. They come in multiple variants, sizes, and states — all fully accessible with keyboard navigation and ARIA support.</p>
+
+  <div class="component-block">
+    <div class="block-header"><div><div class="block-title">Variants</div><div class="block-desc">Choose a variant to communicate the action's intent and importance.</div></div></div>
+    <div class="preview-code">
+      <div class="tabs-bar"><div class="tabs-left"><button class="tab-btn active" onclick="switchTab(this,'prev-btn-variants')">Preview</button><button class="tab-btn" onclick="switchTab(this,'code-btn-variants')">Code</button></div><button class="copy-btn" onclick="copyBlock('code-btn-variants',this)">⎘ Copy</button></div>
+      <div id="prev-btn-variants" class="preview-pane">
+        <button class="prism-btn btn-primary" aria-label="Primary action button">Primary</button>
+        <button class="prism-btn btn-secondary">Secondary</button>
+        <button class="prism-btn btn-ghost">Ghost</button>
+        <button class="prism-btn btn-outline">Outline</button>
+        <button class="prism-btn btn-danger">Danger</button>
+        <button class="prism-btn btn-success">Success</button>
+      </div>
+      <div id="code-btn-variants" class="code-pane"><pre><span class="code-c-tag">&lt;button</span> <span class="code-c-attr">class</span>=<span class="code-c-string">"prism-btn btn-primary"</span><span class="code-c-tag">&gt;</span>Primary<span class="code-c-tag">&lt;/button&gt;</span>
+<span class="code-c-tag">&lt;button</span> <span class="code-c-attr">class</span>=<span class="code-c-string">"prism-btn btn-secondary"</span><span class="code-c-tag">&gt;</span>Secondary<span class="code-c-tag">&lt;/button&gt;</span>
+<span class="code-c-tag">&lt;button</span> <span class="code-c-attr">class</span>=<span class="code-c-string">"prism-btn btn-ghost"</span><span class="code-c-tag">&gt;</span>Ghost<span class="code-c-tag">&lt;/button&gt;</span>
+<span class="code-c-tag">&lt;button</span> <span class="code-c-attr">class</span>=<span class="code-c-string">"prism-btn btn-outline"</span><span class="code-c-tag">&gt;</span>Outline<span class="code-c-tag">&lt;/button&gt;</span>
+<span class="code-c-tag">&lt;button</span> <span class="code-c-attr">class</span>=<span class="code-c-string">"prism-btn btn-danger"</span><span class="code-c-tag">&gt;</span>Danger<span class="code-c-tag">&lt;/button&gt;</span></pre></div>
+    </div>
+  </div>
+
+  <div class="component-block">
+    <div class="block-header"><div><div class="block-title">Sizes</div><div class="block-desc">Four sizes plus icon-only variants for compact layouts.</div></div></div>
+    <div class="preview-code">
+      <div class="tabs-bar"><div class="tabs-left"><button class="tab-btn active" onclick="switchTab(this,'prev-btn-sz')">Preview</button><button class="tab-btn" onclick="switchTab(this,'code-btn-sz')">Code</button></div><button class="copy-btn" onclick="copyBlock('code-btn-sz',this)">⎘ Copy</button></div>
+      <div id="prev-btn-sz" class="preview-pane" style="align-items:center">
+        <button class="prism-btn btn-primary btn-sm">Small</button>
+        <button class="prism-btn btn-primary btn-md">Medium</button>
+        <button class="prism-btn btn-primary btn-lg">Large</button>
+        <button class="prism-btn btn-primary btn-xl">X-Large</button>
+        <button class="prism-btn btn-secondary btn-icon-only btn-sm" aria-label="Search">⌕</button>
+        <button class="prism-btn btn-secondary btn-icon-only" aria-label="Settings">⚙</button>
+        <button class="prism-btn btn-secondary btn-icon-only btn-lg" aria-label="Add">+</button>
+      </div>
+      <div id="code-btn-sz" class="code-pane"><pre><span class="code-c-tag">&lt;button</span> <span class="code-c-attr">class</span>=<span class="code-c-string">"prism-btn btn-primary btn-sm"</span><span class="code-c-tag">&gt;</span>Small<span class="code-c-tag">&lt;/button&gt;</span>
+<span class="code-c-tag">&lt;button</span> <span class="code-c-attr">class</span>=<span class="code-c-string">"prism-btn btn-primary btn-md"</span><span class="code-c-tag">&gt;</span>Medium<span class="code-c-tag">&lt;/button&gt;</span>
+<span class="code-c-tag">&lt;button</span> <span class="code-c-attr">class</span>=<span class="code-c-string">"prism-btn btn-primary btn-lg"</span><span class="code-c-tag">&gt;</span>Large<span class="code-c-tag">&lt;/button&gt;</span>
+<span class="code-c-tag">&lt;button</span> <span class="code-c-attr">class</span>=<span class="code-c-string">"prism-btn btn-secondary btn-icon-only"</span>
+        <span class="code-c-attr">aria-label</span>=<span class="code-c-string">"Settings"</span><span class="code-c-tag">&gt;</span>⚙<span class="code-c-tag">&lt;/button&gt;</span></pre></div>
+    </div>
+  </div>
+
+  <div class="component-block">
+    <div class="block-header"><div><div class="block-title">States</div><div class="block-desc">Loading, disabled, and active states for feedback-driven UI.</div></div></div>
+    <div class="preview-code">
+      <div class="tabs-bar"><div class="tabs-left"><button class="tab-btn active" onclick="switchTab(this,'prev-btn-st')">Preview</button><button class="tab-btn" onclick="switchTab(this,'code-btn-st')">Code</button></div></div>
+      <div id="prev-btn-st" class="preview-pane">
+        <button class="prism-btn btn-primary btn-loading" aria-busy="true"><span class="btn-icon prism-spinner spinner-sm" style="border-top-color:white;border-color:rgba(255,255,255,0.3)"></span>Loading…</button>
+        <button class="prism-btn btn-primary btn-disabled" disabled aria-disabled="true">Disabled</button>
+        <button class="prism-btn btn-success" onclick="this.textContent='✓ Saved!';setTimeout(()=>this.textContent='Save Changes',2000)">Save Changes</button>
+      </div>
+      <div id="code-btn-st" class="code-pane"><pre><span class="code-c-comment">&lt;!-- Loading state --&gt;</span>
+<span class="code-c-tag">&lt;button</span> <span class="code-c-attr">class</span>=<span class="code-c-string">"prism-btn btn-primary btn-loading"</span>
+        <span class="code-c-attr">aria-busy</span>=<span class="code-c-string">"true"</span><span class="code-c-tag">&gt;</span>Loading…<span class="code-c-tag">&lt;/button&gt;</span>
+
+<span class="code-c-comment">&lt;!-- Disabled state --&gt;</span>
+<span class="code-c-tag">&lt;button</span> <span class="code-c-attr">class</span>=<span class="code-c-string">"prism-btn btn-primary"</span>
+        <span class="code-c-attr">disabled</span> <span class="code-c-attr">aria-disabled</span>=<span class="code-c-string">"true"</span><span class="code-c-tag">&gt;</span>Disabled<span class="code-c-tag">&lt;/button&gt;</span></pre></div>
+    </div>
+    <h4 style="font-size:0.82rem;font-weight:600;margin:24px 0 12px">Props</h4>
+    <table class="props-table" aria-label="Button props">
+      <thead><tr><th>Prop</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td class="prop-name">variant</td><td class="prop-type">string</td><td class="prop-default">'primary'</td><td>Visual style variant</td></tr>
+        <tr><td class="prop-name">size</td><td class="prop-type">string</td><td class="prop-default">'md'</td><td>sm | md | lg | xl</td></tr>
+        <tr><td class="prop-name">disabled</td><td class="prop-type">boolean</td><td class="prop-default">false</td><td>Disables the button</td></tr>
+        <tr><td class="prop-name">aria-label</td><td class="prop-type">string</td><td class="prop-default">—</td><td>Required for icon-only buttons <span class="prop-required">required</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ════ BADGES ════ -->
+<section class="page-section" id="page-badges" aria-label="Badge components">
+  <div class="section-eyebrow">Components</div>
+  <h2 class="section-title">Badge</h2>
+  <p class="section-desc">Small status indicators for labelling content with semantic color meaning.</p>
+  <div class="component-block">
+    <div class="preview-code">
+      <div class="tabs-bar"><div class="tabs-left"><button class="tab-btn active" onclick="switchTab(this,'prev-badge')">Preview</button><button class="tab-btn" onclick="switchTab(this,'code-badge')">Code</button></div><button class="copy-btn" onclick="copyBlock('code-badge',this)">⎘ Copy</button></div>
+      <div id="prev-badge" class="preview-pane" style="flex-wrap:wrap;gap:10px">
+        <span class="prism-badge badge-default">Default</span>
+        <span class="prism-badge badge-primary">Primary</span>
+        <span class="prism-badge badge-success">Success</span>
+        <span class="prism-badge badge-warning">Warning</span>
+        <span class="prism-badge badge-danger">Danger</span>
+        <span class="prism-badge badge-info">Info</span>
+        <span class="prism-badge badge-success badge-dot">Online</span>
+        <span class="prism-badge badge-danger badge-dot">Offline</span>
+        <span class="prism-badge badge-warning badge-dot">Away</span>
+      </div>
+      <div id="code-badge" class="code-pane"><pre><span class="code-c-tag">&lt;span</span> <span class="code-c-attr">class</span>=<span class="code-c-string">"prism-badge badge-success"</span>
+      <span class="code-c-attr">role</span>=<span class="code-c-string">"status"</span><span class="code-c-tag">&gt;</span>Success<span class="code-c-tag">&lt;/span&gt;</span>
+<span class="code-c-tag">&lt;span</span> <span class="code-c-attr">class</span>=<span class="code-c-string">"prism-badge badge-success badge-dot"</span><span class="code-c-tag">&gt;</span>Online<span class="code-c-tag">&lt;/span&gt;</span></pre></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ INPUTS ════ -->
+<section class="page-section" id="page-inputs" aria-label="Input components">
+  <div class="section-eyebrow">Components</div>
+  <h2 class="section-title">Input</h2>
+  <p class="section-desc">Text inputs, textareas, and selects with validation states, prefix/suffix slots, and helper text.</p>
+  <div class="component-block">
+    <div class="preview-code">
+      <div class="tabs-bar"><div class="tabs-left"><button class="tab-btn active" onclick="switchTab(this,'prev-input')">Preview</button><button class="tab-btn" onclick="switchTab(this,'code-input')">Code</button></div><button class="copy-btn" onclick="copyBlock('code-input',this)">⎘ Copy</button></div>
+      <div id="prev-input" class="preview-pane column" style="max-width:440px">
+        <div class="prism-input-group" style="width:100%">
+          <label class="prism-label" for="inp1">Full Name <span class="label-required" aria-hidden="true">*</span></label>
+          <input class="prism-input" id="inp1" type="text" placeholder="Jane Smith" aria-required="true"/>
+          <span class="helper-text">Enter your legal full name.</span>
+        </div>
+        <div class="prism-input-group" style="width:100%">
+          <label class="prism-label" for="inp2">Email</label>
+          <div class="prism-input-wrap has-prefix">
+            <span class="input-prefix" aria-hidden="true">@</span>
+            <input class="prism-input input-success" id="inp2" type="email" value="jane@example.com" aria-describedby="inp2-msg"/>
+          </div>
+          <span class="helper-text" id="inp2-msg" style="color:var(--emerald)">✓ Email looks good!</span>
+        </div>
+        <div class="prism-input-group" style="width:100%">
+          <label class="prism-label" for="inp3">Password</label>
+          <div class="prism-input-wrap has-suffix">
+            <input class="prism-input input-error" id="inp3" type="password" value="abc" aria-describedby="inp3-err" aria-invalid="true"/>
+            <span class="input-suffix" aria-hidden="true">👁</span>
+          </div>
+          <span class="error-text" id="inp3-err" role="alert">⚠ Password must be at least 8 characters.</span>
+        </div>
+        <div class="prism-input-group" style="width:100%">
+          <label class="prism-label" for="sel1">Country</label>
+          <select class="prism-input prism-select" id="sel1" aria-label="Select country">
+            <option>India</option><option>United States</option><option>Germany</option><option>Japan</option>
+          </select>
+        </div>
+        <div class="prism-input-group" style="width:100%">
+          <label class="prism-label" for="ta1">Message</label>
+          <textarea class="prism-input prism-textarea" id="ta1" placeholder="Write something…" aria-label="Message"></textarea>
+        </div>
+      </div>
+      <div id="code-input" class="code-pane"><pre><span class="code-c-tag">&lt;div</span> <span class="code-c-attr">class</span>=<span class="code-c-string">"prism-input-group"</span><span class="code-c-tag">&gt;</span>
+  <span class="code-c-tag">&lt;label</span> <span class="code-c-attr">class</span>=<span class="code-c-string">"prism-label"</span> <span class="code-c-attr">for</span>=<span class="code-c-string">"email"</span><span class="code-c-tag">&gt;</span>Email<span class="code-c-tag">&lt;/label&gt;</span>
+  <span class="code-c-tag">&lt;input</span> <span class="code-c-attr">class</span>=<span class="code-c-string">"prism-input"</span> <span class="code-c-attr">id</span>=<span class="code-c-string">"email"</span>
+         <span class="code-c-attr">type</span>=<span class="code-c-string">"email"</span> <span class="code-c-attr">aria-required</span>=<span class="code-c-string">"true"</span><span class="code-c-tag">/&gt;</span>
+  <span class="code-c-tag">&lt;span</span> <span class="code-c-attr">class</span>=<span class="code-c-string">"helper-text"</span><span class="code-c-tag">&gt;</span>We won't spam you.<span class="code-c-tag">&lt;/span&gt;</span>
+<span class="code-c-tag">&lt;/div&gt;</span></pre></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ CARDS ════ -->
+<section class="page-section" id="page-cards" aria-label="Card components">
+  <div class="section-eyebrow">Components</div>
+  <h2 class="section-title">Card</h2>
+  <p class="section-desc">Flexible content containers with optional image, header, body, and footer slots.</p>
+  <div class="component-block">
+    <div class="preview-code">
+      <div class="tabs-bar"><div class="tabs-left"><button class="tab-btn active" onclick="switchTab(this,'prev-card')">Preview</button><button class="tab-btn" onclick="switchTab(this,'code-card')">Code</button></div></div>
+      <div id="prev-card" class="preview-pane" style="flex-wrap:wrap;align-items:flex-start;gap:20px">
+        <div class="prism-card" style="width:240px" role="article" aria-label="Design Systems article">
+          <div class="card-image" aria-hidden="true" style="background:linear-gradient(135deg,var(--indigo-dim),var(--violet-dim))">◈ Design Systems</div>
+          <div class="card-body">
+            <div class="card-title">Design Systems 101</div>
+            <div class="card-subtitle">by Priya Mehta · 5 min read</div>
+            <div class="card-text">How to build a scalable design system that grows with your product.</div>
+            <div class="card-footer" style="padding:12px 0 0;border-top:none">
+              <button class="prism-btn btn-primary btn-sm">Read More</button>
+              <span class="prism-badge badge-primary">Design</span>
+            </div>
+          </div>
+        </div>
+        <div class="prism-card" style="width:240px" role="article">
+          <div class="card-body">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px">
+              <div class="prism-avatar avatar-md avatar-initials" aria-hidden="true" style="border-radius:var(--radius)">KR</div>
+              <span class="prism-badge badge-success badge-dot">Active</span>
+            </div>
+            <div class="card-title">Kavya Reddy</div>
+            <div class="card-subtitle">Frontend Engineer · Bangalore</div>
+            <div class="card-text">Passionate about building accessible UI components and design systems.</div>
+            <div class="card-footer" style="padding:14px 0 0;border-top:1px solid var(--border);margin-top:14px">
+              <div class="card-stats">
+                <span class="card-stat">★ 142</span>
+                <span class="card-stat">⑂ 38</span>
+              </div>
+              <button class="prism-btn btn-ghost btn-sm">Follow</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div id="code-card" class="code-pane"><pre><span class="code-c-tag">&lt;div</span> <span class="code-c-attr">class</span>=<span class="code-c-string">"prism-card"</span> <span class="code-c-attr">role</span>=<span class="code-c-string">"article"</span><span class="code-c-tag">&gt;</span>
+  <span class="code-c-tag">&lt;div</span> <span class="code-c-attr">class</span>=<span class="code-c-string">"card-body"</span><span class="code-c-tag">&gt;</span>
+    <span class="code-c-tag">&lt;div</span> <span class="code-c-attr">class</span>=<span class="code-c-string">"card-title"</span><span class="code-c-tag">&gt;</span>Card Title<span class="code-c-tag">&lt;/div&gt;</span>
+    <span class="code-c-tag">&lt;div</span> <span class="code-c-attr">class</span>=<span class="code-c-string">"card-text"</span><span class="code-c-tag">&gt;</span>Card content goes here.<span class="code-c-tag">&lt;/div&gt;</span>
+  <span class="code-c-tag">&lt;/div&gt;</span>
+<span class="code-c-tag">&lt;/div&gt;</span></pre></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ ALERTS ════ -->
+<section class="page-section" id="page-alerts" aria-label="Alert components">
+  <div class="section-eyebrow">Components</div>
+  <h2 class="section-title">Alert</h2>
+  <p class="section-desc">Contextual feedback messages with semantic ARIA live regions for screen readers.</p>
+  <div class="component-block">
+    <div class="preview-code">
+      <div class="tabs-bar"><div class="tabs-left"><button class="tab-btn active" onclick="switchTab(this,'prev-alert')">Preview</button><button class="tab-btn" onclick="switchTab(this,'code-alert')">Code</button></div><button class="copy-btn" onclick="copyBlock('code-alert',this)">⎘ Copy</button></div>
+      <div id="prev-alert" class="preview-pane column" style="width:100%;gap:12px">
+        <div class="prism-alert alert-info" role="note" style="width:100%"><span class="alert-icon" aria-hidden="true">ℹ</span><div class="alert-content"><div class="alert-title">New version available</div><div class="alert-desc">Prism UI v1.1.0 is available with new Accordion and Timeline components.</div></div><button class="alert-close" aria-label="Dismiss alert">✕</button></div>
+        <div class="prism-alert alert-success" role="status" style="width:100%"><span class="alert-icon" aria-hidden="true">✓</span><div class="alert-content"><div class="alert-title">Changes saved</div><div class="alert-desc">Your profile has been updated successfully.</div></div><button class="alert-close" aria-label="Dismiss alert">✕</button></div>
+        <div class="prism-alert alert-warning" role="alert" style="width:100%"><span class="alert-icon" aria-hidden="true">⚠</span><div class="alert-content"><div class="alert-title">Storage almost full</div><div class="alert-desc">You have used 90% of your 5 GB storage quota.</div></div><button class="alert-close" aria-label="Dismiss alert">✕</button></div>
+        <div class="prism-alert alert-error" role="alert" aria-live="assertive" style="width:100%"><span class="alert-icon" aria-hidden="true">✕</span><div class="alert-content"><div class="alert-title">Payment failed</div><div class="alert-desc">We couldn't process your payment. Please update your billing info.</div></div><button class="alert-close" aria-label="Dismiss alert">✕</button></div>
+      </div>
+      <div id="code-alert" class="code-pane"><pre><span class="code-c-tag">&lt;div</span> <span class="code-c-attr">class</span>=<span class="code-c-string">"prism-alert alert-success"</span>
+     <span class="code-c-attr">role</span>=<span class="code-c-string">"status"</span> <span class="code-c-attr">aria-live</span>=<span class="code-c-string">"polite"</span><span class="code-c-tag">&gt;</span>
+  <span class="code-c-tag">&lt;span</span> <span class="code-c-attr">class</span>=<span class="code-c-string">"alert-icon"</span> <span class="code-c-attr">aria-hidden</span>=<span class="code-c-string">"true"</span><span class="code-c-tag">&gt;</span>✓<span class="code-c-tag">&lt;/span&gt;</span>
+  <span class="code-c-tag">&lt;div</span> <span class="code-c-attr">class</span>=<span class="code-c-string">"alert-content"</span><span class="code-c-tag">&gt;</span>
+    <span class="code-c-tag">&lt;div</span> <span class="code-c-attr">class</span>=<span class="code-c-string">"alert-title"</span><span class="code-c-tag">&gt;</span>Success!<span class="code-c-tag">&lt;/div&gt;</span>
+    <span class="code-c-tag">&lt;div</span> <span class="code-c-attr">class</span>=<span class="code-c-string">"alert-desc"</span><span class="code-c-tag">&gt;</span>Changes saved.<span class="code-c-tag">&lt;/div&gt;</span>
+  <span class="code-c-tag">&lt;/div&gt;</span>
+<span class="code-c-tag">&lt;/div&gt;</span></pre></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ TOGGLE ════ -->
+<section class="page-section" id="page-toggle" aria-label="Toggle and Checkbox components">
+  <div class="section-eyebrow">Components</div>
+  <h2 class="section-title">Toggle & Checkbox</h2>
+  <p class="section-desc">Accessible boolean controls using ARIA switch and checkbox roles.</p>
+  <div class="component-block">
+    <div class="block-title" style="margin-bottom:16px">Toggle / Switch</div>
+    <div class="preview-code">
+      <div class="tabs-bar"><div class="tabs-left"><button class="tab-btn active" onclick="switchTab(this,'prev-toggle')">Preview</button><button class="tab-btn" onclick="switchTab(this,'code-toggle')">Code</button></div></div>
+      <div id="prev-toggle" class="preview-pane column">
+        <label class="prism-toggle-wrap"><button class="prism-toggle" role="switch" aria-checked="true" aria-label="Enable notifications" onclick="toggleSwitch(this)"></button><span class="toggle-label">Notifications enabled</span></label>
+        <label class="prism-toggle-wrap"><button class="prism-toggle toggle-success" role="switch" aria-checked="false" aria-label="Dark mode" onclick="toggleSwitch(this)"></button><span class="toggle-label">Dark mode</span></label>
+        <label class="prism-toggle-wrap"><button class="prism-toggle toggle-sm" role="switch" aria-checked="true" aria-label="Compact view" onclick="toggleSwitch(this)"></button><span class="toggle-label" style="font-size:0.78rem">Compact (small)</span></label>
+        <label class="prism-toggle-wrap"><button class="prism-toggle" role="switch" aria-checked="false" aria-disabled="true" disabled style="opacity:0.45;cursor:not-allowed"></button><span class="toggle-label" style="opacity:0.5">Disabled</span></label>
+      </div>
+      <div id="code-toggle" class="code-pane"><pre><span class="code-c-tag">&lt;button</span> <span class="code-c-attr">class</span>=<span class="code-c-string">"prism-toggle"</span>
+        <span class="code-c-attr">role</span>=<span class="code-c-string">"switch"</span>
+        <span class="code-c-attr">aria-checked</span>=<span class="code-c-string">"true"</span>
+        <span class="code-c-attr">aria-label</span>=<span class="code-c-string">"Enable notifications"</span>
+        <span class="code-c-attr">onclick</span>=<span class="code-c-string">"toggleSwitch(this)"</span><span class="code-c-tag">&gt;</span>
+<span class="code-c-tag">&lt;/button&gt;</span></pre></div>
+    </div>
+  </div>
+  <div class="component-block">
+    <div class="block-title" style="margin-bottom:16px">Checkbox & Radio</div>
+    <div class="preview-code">
+      <div class="tabs-bar"><div class="tabs-left"><button class="tab-btn active" onclick="switchTab(this,'prev-check')">Preview</button><button class="tab-btn" onclick="switchTab(this,'code-check')">Code</button></div></div>
+      <div id="prev-check" class="preview-pane column">
+        <label class="prism-checkbox-wrap"><input type="checkbox" class="prism-checkbox" checked aria-label="Agree to terms"/><span class="checkbox-label">I agree to the terms and conditions</span></label>
+        <label class="prism-checkbox-wrap"><input type="checkbox" class="prism-checkbox" aria-label="Subscribe to newsletter"/><span class="checkbox-label">Subscribe to newsletter</span></label>
+        <label class="prism-checkbox-wrap"><input type="checkbox" class="prism-checkbox" disabled aria-disabled="true"/><span class="checkbox-label" style="opacity:0.5">Disabled option</span></label>
+        <div style="margin-top:8px;display:flex;flex-direction:column;gap:8px">
+          <label class="prism-radio-wrap"><input type="radio" name="plan" class="prism-radio" checked aria-label="Free plan"/><span class="checkbox-label">Free — $0/mo</span></label>
+          <label class="prism-radio-wrap"><input type="radio" name="plan" class="prism-radio" aria-label="Pro plan"/><span class="checkbox-label">Pro — $12/mo</span></label>
+          <label class="prism-radio-wrap"><input type="radio" name="plan" class="prism-radio" aria-label="Enterprise plan"/><span class="checkbox-label">Enterprise — Custom</span></label>
+        </div>
+      </div>
+      <div id="code-check" class="code-pane"><pre><span class="code-c-tag">&lt;label</span> <span class="code-c-attr">class</span>=<span class="code-c-string">"prism-checkbox-wrap"</span><span class="code-c-tag">&gt;</span>
+  <span class="code-c-tag">&lt;input</span> <span class="code-c-attr">type</span>=<span class="code-c-string">"checkbox"</span>
+         <span class="code-c-attr">class</span>=<span class="code-c-string">"prism-checkbox"</span>
+         <span class="code-c-attr">aria-label</span>=<span class="code-c-string">"Agree to terms"</span><span class="code-c-tag">/&gt;</span>
+  <span class="code-c-tag">&lt;span</span> <span class="code-c-attr">class</span>=<span class="code-c-string">"checkbox-label"</span><span class="code-c-tag">&gt;</span>Agree to terms<span class="code-c-tag">&lt;/span&gt;</span>
+<span class="code-c-tag">&lt;/label&gt;</span></pre></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ PROGRESS ════ -->
+<section class="page-section" id="page-progress" aria-label="Progress components">
+  <div class="section-eyebrow">Components</div>
+  <h2 class="section-title">Progress</h2>
+  <p class="section-desc">Animated progress bars with ARIA progressbar roles and labelled values for screen readers.</p>
+  <div class="component-block">
+    <div class="preview-code">
+      <div class="tabs-bar"><div class="tabs-left"><button class="tab-btn active" onclick="switchTab(this,'prev-prog')">Preview</button><button class="tab-btn" onclick="switchTab(this,'code-prog')">Code</button></div></div>
+      <div id="prev-prog" class="preview-pane column" style="gap:20px;width:100%">
+        <div class="prism-progress-wrap" style="width:100%"><div class="progress-header"><span>Uploading file...</span><span>68%</span></div><div class="prism-progress" role="progressbar" aria-valuenow="68" aria-valuemin="0" aria-valuemax="100" aria-label="Upload progress"><div class="progress-bar" style="width:68%"></div></div></div>
+        <div class="prism-progress-wrap progress-sm" style="width:100%"><div class="progress-header"><span>Storage Used</span><span>90%</span></div><div class="prism-progress" role="progressbar" aria-valuenow="90" aria-label="Storage usage"><div class="progress-bar progress-danger" style="width:90%;background:var(--rose)"></div></div></div>
+        <div class="prism-progress-wrap progress-lg" style="width:100%"><div class="progress-header"><span>Profile Complete</span><span>45%</span></div><div class="prism-progress" role="progressbar" aria-valuenow="45" aria-label="Profile completion"><div class="progress-bar" style="width:45%;background:var(--emerald)"></div></div></div>
+        <div class="prism-progress-wrap" style="width:100%"><div class="progress-header"><span>XP Level</span><span>22%</span></div><div class="prism-progress" role="progressbar" aria-valuenow="22" aria-label="XP level"><div class="progress-bar" style="width:22%;background:var(--amber)"></div></div></div>
+      </div>
+      <div id="code-prog" class="code-pane"><pre><span class="code-c-tag">&lt;div</span> <span class="code-c-attr">class</span>=<span class="code-c-string">"prism-progress"</span>
+     <span class="code-c-attr">role</span>=<span class="code-c-string">"progressbar"</span>
+     <span class="code-c-attr">aria-valuenow</span>=<span class="code-c-string">"68"</span>
+     <span class="code-c-attr">aria-valuemin</span>=<span class="code-c-string">"0"</span>
+     <span class="code-c-attr">aria-valuemax</span>=<span class="code-c-string">"100"</span>
+     <span class="code-c-attr">aria-label</span>=<span class="code-c-string">"Upload progress"</span><span class="code-c-tag">&gt;</span>
+  <span class="code-c-tag">&lt;div</span> <span class="code-c-attr">class</span>=<span class="code-c-string">"progress-bar"</span>
+       <span class="code-c-attr">style</span>=<span class="code-c-string">"width:68%"</span><span class="code-c-tag">&gt;&lt;/div&gt;</span>
+<span class="code-c-tag">&lt;/div&gt;</span></pre></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ AVATAR ════ -->
+<section class="page-section" id="page-avatar" aria-label="Avatar components">
+  <div class="section-eyebrow">Components</div>
+  <h2 class="section-title">Avatar</h2>
+  <p class="section-desc">User representation components with size variants, initials fallback, status indicators, and group stacking.</p>
+  <div class="component-block">
+    <div class="preview-code">
+      <div class="tabs-bar"><div class="tabs-left"><button class="tab-btn active" onclick="switchTab(this,'prev-av')">Preview</button><button class="tab-btn" onclick="switchTab(this,'code-av')">Code</button></div></div>
+      <div id="prev-av" class="preview-pane" style="flex-wrap:wrap;gap:20px;align-items:flex-start">
+        <div style="display:flex;gap:12px;align-items:center">
+          <div class="prism-avatar avatar-xs avatar-initials" aria-label="User XS">AB</div>
+          <div class="prism-avatar avatar-sm avatar-initials" aria-label="User SM">CD</div>
+          <div class="prism-avatar avatar-md avatar-initials" aria-label="User MD">EF</div>
+          <div class="prism-avatar avatar-lg avatar-initials" aria-label="User LG" style="background:linear-gradient(135deg,var(--emerald),var(--sky))">GH</div>
+          <div class="prism-avatar avatar-xl avatar-initials" aria-label="User XL" style="background:linear-gradient(135deg,var(--amber),var(--rose))">IJ</div>
+        </div>
+        <div style="display:flex;gap:16px;align-items:center">
+          <div class="prism-avatar avatar-md avatar-initials avatar-status status-online" aria-label="Arjun, online">AK</div>
+          <div class="prism-avatar avatar-md avatar-initials avatar-status status-away" aria-label="Bella, away" style="background:linear-gradient(135deg,var(--amber),#f59e0b)">BL</div>
+          <div class="prism-avatar avatar-md avatar-initials avatar-status status-busy" aria-label="Cara, busy" style="background:linear-gradient(135deg,var(--rose),#f43f5e)">CM</div>
+          <div class="prism-avatar avatar-md avatar-initials avatar-status status-offline" aria-label="Dave, offline" style="background:var(--bg3);color:var(--muted)">DN</div>
+        </div>
+        <div class="avatar-group" role="group" aria-label="Team members">
+          <div class="prism-avatar avatar-sm avatar-initials" aria-label="Member 1">A1</div>
+          <div class="prism-avatar avatar-sm avatar-initials" aria-label="Member 2" style="background:linear-gradient(135deg,var(--emerald),var(--sky))">B2</div>
+          <div class="prism-avatar avatar-sm avatar-initials" aria-label="Member 3" style="background:linear-gradient(135deg,var(--amber),var(--rose))">C3</div>
+          <div class="prism-avatar avatar-sm avatar-initials" aria-label="3 more members" style="background:var(--bg3);color:var(--muted)">+3</div>
+        </div>
+      </div>
+      <div id="code-av" class="code-pane"><pre><span class="code-c-comment">&lt;!-- Initials avatar with status --&gt;</span>
+<span class="code-c-tag">&lt;div</span> <span class="code-c-attr">class</span>=<span class="code-c-string">"prism-avatar avatar-md avatar-initials
+           avatar-status status-online"</span>
+     <span class="code-c-attr">aria-label</span>=<span class="code-c-string">"Arjun Kumar, online"</span><span class="code-c-tag">&gt;</span>
+  AK
+<span class="code-c-tag">&lt;/div&gt;</span>
+
+<span class="code-c-comment">&lt;!-- Avatar group --&gt;</span>
+<span class="code-c-tag">&lt;div</span> <span class="code-c-attr">class</span>=<span class="code-c-string">"avatar-group"</span> <span class="code-c-attr">role</span>=<span class="code-c-string">"group"</span><span class="code-c-tag">&gt;</span>
+  <span class="code-c-tag">&lt;div</span> <span class="code-c-attr">class</span>=<span class="code-c-string">"prism-avatar avatar-sm avatar-initials"</span><span class="code-c-tag">&gt;</span>A1<span class="code-c-tag">&lt;/div&gt;</span>
+  <span class="code-c-tag">&lt;div</span> <span class="code-c-attr">class</span>=<span class="code-c-string">"prism-avatar avatar-sm avatar-initials"</span><span class="code-c-tag">&gt;</span>B2<span class="code-c-tag">&lt;/div&gt;</span>
+<span class="code-c-tag">&lt;/div&gt;</span></pre></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ MODAL ════ -->
+<section class="page-section" id="page-modal" aria-label="Modal components">
+  <div class="section-eyebrow">Components</div>
+  <h2 class="section-title">Modal / Dialog</h2>
+  <p class="section-desc">Accessible modal dialogs with focus trapping, scroll lock, and ARIA dialog roles.</p>
+  <div class="component-block">
+    <div class="preview-code">
+      <div class="tabs-bar"><div class="tabs-left"><button class="tab-btn active" onclick="switchTab(this,'prev-mod')">Preview</button><button class="tab-btn" onclick="switchTab(this,'code-mod')">Code</button></div></div>
+      <div id="prev-mod" class="preview-pane center">
+        <button class="prism-btn btn-primary" onclick="openModal()" aria-haspopup="dialog">Open Modal</button>
+        <button class="prism-btn btn-secondary" onclick="openModal()">Confirm Delete</button>
+      </div>
+      <div id="code-mod" class="code-pane"><pre><span class="code-c-tag">&lt;div</span> <span class="code-c-attr">class</span>=<span class="code-c-string">"modal-overlay"</span>
+     <span class="code-c-attr">role</span>=<span class="code-c-string">"dialog"</span>
+     <span class="code-c-attr">aria-modal</span>=<span class="code-c-string">"true"</span>
+     <span class="code-c-attr">aria-labelledby</span>=<span class="code-c-string">"modalTitle"</span><span class="code-c-tag">&gt;</span>
+  <span class="code-c-tag">&lt;div</span> <span class="code-c-attr">class</span>=<span class="code-c-string">"prism-modal"</span><span class="code-c-tag">&gt;</span>
+    <span class="code-c-tag">&lt;div</span> <span class="code-c-attr">class</span>=<span class="code-c-string">"modal-header"</span><span class="code-c-tag">&gt;</span>
+      <span class="code-c-tag">&lt;div</span> <span class="code-c-attr">class</span>=<span class="code-c-string">"modal-title"</span> <span class="code-c-attr">id</span>=<span class="code-c-string">"modalTitle"</span><span class="code-c-tag">&gt;</span>
+        Confirm Action
+      <span class="code-c-tag">&lt;/div&gt;</span>
+    <span class="code-c-tag">&lt;/div&gt;</span>
+    <span class="code-c-tag">&lt;div</span> <span class="code-c-attr">class</span>=<span class="code-c-string">"modal-body"</span><span class="code-c-tag">&gt;</span>...<span class="code-c-tag">&lt;/div&gt;</span>
+    <span class="code-c-tag">&lt;div</span> <span class="code-c-attr">class</span>=<span class="code-c-string">"modal-footer"</span><span class="code-c-tag">&gt;</span>
+      <span class="code-c-tag">&lt;button</span> <span class="code-c-attr">class</span>=<span class="code-c-string">"prism-btn btn-secondary"</span><span class="code-c-tag">&gt;</span>Cancel<span class="code-c-tag">&lt;/button&gt;</span>
+      <span class="code-c-tag">&lt;button</span> <span class="code-c-attr">class</span>=<span class="code-c-string">"prism-btn btn-danger"</span><span class="code-c-tag">&gt;</span>Delete<span class="code-c-tag">&lt;/button&gt;</span>
+    <span class="code-c-tag">&lt;/div&gt;</span>
+  <span class="code-c-tag">&lt;/div&gt;</span>
+<span class="code-c-tag">&lt;/div&gt;</span></pre></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ TOOLTIP ════ -->
+<section class="page-section" id="page-tooltip" aria-label="Tooltip components">
+  <div class="section-eyebrow">Components</div>
+  <h2 class="section-title">Tooltip</h2>
+  <p class="section-desc">CSS-only hover tooltips in four positions with no JavaScript required.</p>
+  <div class="component-block">
+    <div class="preview-code">
+      <div class="tabs-bar"><div class="tabs-left"><button class="tab-btn active" onclick="switchTab(this,'prev-tt')">Preview</button><button class="tab-btn" onclick="switchTab(this,'code-tt')">Code</button></div></div>
+      <div id="prev-tt" class="preview-pane center" style="gap:24px;flex-wrap:wrap;padding:60px 32px">
+        <div class="prism-tooltip-wrap"><button class="prism-btn btn-secondary btn-sm" aria-describedby="tt1">Top</button><span class="prism-tooltip tt-top" id="tt1" role="tooltip">Appears above ↑</span></div>
+        <div class="prism-tooltip-wrap"><button class="prism-btn btn-secondary btn-sm" aria-describedby="tt2">Bottom</button><span class="prism-tooltip tt-bottom" id="tt2" role="tooltip">Appears below ↓</span></div>
+        <div class="prism-tooltip-wrap"><button class="prism-btn btn-secondary btn-sm" aria-describedby="tt3">Left</button><span class="prism-tooltip tt-left" id="tt3" role="tooltip">← On the left</span></div>
+        <div class="prism-tooltip-wrap"><button class="prism-btn btn-secondary btn-sm" aria-describedby="tt4">Right</button><span class="prism-tooltip tt-right" id="tt4" role="tooltip">On the right →</span></div>
+      </div>
+      <div id="code-tt" class="code-pane"><pre><span class="code-c-tag">&lt;div</span> <span class="code-c-attr">class</span>=<span class="code-c-string">"prism-tooltip-wrap"</span><span class="code-c-tag">&gt;</span>
+  <span class="code-c-tag">&lt;button</span> <span class="code-c-attr">aria-describedby</span>=<span class="code-c-string">"myTooltip"</span><span class="code-c-tag">&gt;</span>
+    Hover me
+  <span class="code-c-tag">&lt;/button&gt;</span>
+  <span class="code-c-tag">&lt;span</span> <span class="code-c-attr">class</span>=<span class="code-c-string">"prism-tooltip tt-top"</span>
+        <span class="code-c-attr">id</span>=<span class="code-c-string">"myTooltip"</span>
+        <span class="code-c-attr">role</span>=<span class="code-c-string">"tooltip"</span><span class="code-c-tag">&gt;</span>
+    Tooltip text
+  <span class="code-c-tag">&lt;/span&gt;</span>
+<span class="code-c-tag">&lt;/div&gt;</span></pre></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ DROPDOWN ════ -->
+<section class="page-section" id="page-dropdown" aria-label="Dropdown components">
+  <div class="section-eyebrow">Components</div>
+  <h2 class="section-title">Dropdown</h2>
+  <p class="section-desc">Accessible dropdown menus with keyboard navigation and ARIA expanded states.</p>
+  <div class="component-block">
+    <div class="preview-code">
+      <div class="tabs-bar"><div class="tabs-left"><button class="tab-btn active" onclick="switchTab(this,'prev-dd')">Preview</button><button class="tab-btn" onclick="switchTab(this,'code-dd')">Code</button></div></div>
+      <div id="prev-dd" class="preview-pane" style="padding-bottom:180px;gap:16px">
+        <div class="prism-dropdown">
+          <button class="prism-btn btn-secondary" onclick="toggleDropdown('dd1')" aria-haspopup="menu" aria-expanded="false" id="dd1-btn">Options ▾</button>
+          <div class="dropdown-menu" id="dd1" role="menu" aria-labelledby="dd1-btn">
+            <div class="dd-label">Account</div>
+            <div class="dd-item" role="menuitem" tabindex="0"><span class="dd-icon">👤</span>Profile Settings</div>
+            <div class="dd-item" role="menuitem" tabindex="0"><span class="dd-icon">🔔</span>Notifications</div>
+            <div class="dd-item" role="menuitem" tabindex="0"><span class="dd-icon">🎨</span>Appearance</div>
+            <div class="dd-divider" role="separator"></div>
+            <div class="dd-item danger" role="menuitem" tabindex="0"><span class="dd-icon">⇤</span>Sign Out</div>
+          </div>
+        </div>
+        <div class="prism-dropdown">
+          <button class="prism-btn btn-primary btn-sm" onclick="toggleDropdown('dd2')" aria-haspopup="menu" aria-expanded="false" id="dd2-btn">+ New ▾</button>
+          <div class="dropdown-menu" id="dd2" role="menu" aria-labelledby="dd2-btn">
+            <div class="dd-item" role="menuitem" tabindex="0"><span class="dd-icon">📄</span>New Document</div>
+            <div class="dd-item" role="menuitem" tabindex="0"><span class="dd-icon">📁</span>New Folder</div>
+            <div class="dd-item" role="menuitem" tabindex="0"><span class="dd-icon">↑</span>Upload File</div>
+          </div>
+        </div>
+      </div>
+      <div id="code-dd" class="code-pane"><pre><span class="code-c-tag">&lt;div</span> <span class="code-c-attr">class</span>=<span class="code-c-string">"prism-dropdown"</span><span class="code-c-tag">&gt;</span>
+  <span class="code-c-tag">&lt;button</span> <span class="code-c-attr">aria-haspopup</span>=<span class="code-c-string">"menu"</span>
+          <span class="code-c-attr">aria-expanded</span>=<span class="code-c-string">"false"</span><span class="code-c-tag">&gt;</span>
+    Options ▾
+  <span class="code-c-tag">&lt;/button&gt;</span>
+  <span class="code-c-tag">&lt;div</span> <span class="code-c-attr">class</span>=<span class="code-c-string">"dropdown-menu"</span> <span class="code-c-attr">role</span>=<span class="code-c-string">"menu"</span><span class="code-c-tag">&gt;</span>
+    <span class="code-c-tag">&lt;div</span> <span class="code-c-attr">class</span>=<span class="code-c-string">"dd-item"</span> <span class="code-c-attr">role</span>=<span class="code-c-string">"menuitem"</span><span class="code-c-tag">&gt;</span>
+      Profile Settings
+    <span class="code-c-tag">&lt;/div&gt;</span>
+  <span class="code-c-tag">&lt;/div&gt;</span>
+<span class="code-c-tag">&lt;/div&gt;</span></pre></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ MISC ════ -->
+<section class="page-section" id="page-misc" aria-label="Miscellaneous components">
+  <div class="section-eyebrow">Components</div>
+  <h2 class="section-title">Misc Components</h2>
+  <p class="section-desc">Spinners, breadcrumbs, chips, skeletons, and component tabs.</p>
+  <div class="component-block">
+    <div class="block-title" style="margin-bottom:14px">Spinners</div>
+    <div class="preview-code"><div class="tabs-bar"><div class="tabs-left"><button class="tab-btn active">Preview</button></div></div>
+    <div class="preview-pane" style="gap:20px;align-items:center">
+      <div class="prism-spinner spinner-sm" aria-label="Loading" role="status"></div>
+      <div class="prism-spinner spinner-md" aria-label="Loading" role="status"></div>
+      <div class="prism-spinner spinner-lg" aria-label="Loading" role="status"></div>
+      <div class="prism-spinner spinner-md spinner-success" aria-label="Loading" role="status"></div>
+      <div class="prism-spinner spinner-md spinner-danger" aria-label="Loading" role="status"></div>
+    </div></div>
+  </div>
+  <div class="component-block">
+    <div class="block-title" style="margin-bottom:14px">Breadcrumb</div>
+    <div class="preview-code"><div class="tabs-bar"><div class="tabs-left"><button class="tab-btn active">Preview</button></div></div>
+    <div class="preview-pane column">
+      <nav aria-label="Breadcrumb"><div class="prism-breadcrumb"><span class="bc-item" tabindex="0">Home</span><span class="bc-sep" aria-hidden="true">›</span><span class="bc-item" tabindex="0">Components</span><span class="bc-sep" aria-hidden="true">›</span><span class="bc-item current" aria-current="page">Breadcrumb</span></div></nav>
+      <nav aria-label="Breadcrumb"><div class="prism-breadcrumb"><span class="bc-item" tabindex="0">Dashboard</span><span class="bc-sep" aria-hidden="true">/</span><span class="bc-item" tabindex="0">Projects</span><span class="bc-sep" aria-hidden="true">/</span><span class="bc-item" tabindex="0">Prism UI</span><span class="bc-sep" aria-hidden="true">/</span><span class="bc-item current" aria-current="page">Settings</span></div></nav>
+    </div></div>
+  </div>
+  <div class="component-block">
+    <div class="block-title" style="margin-bottom:14px">Chips / Tags</div>
+    <div class="preview-code"><div class="tabs-bar"><div class="tabs-left"><button class="tab-btn active">Preview</button></div></div>
+    <div class="preview-pane" style="flex-wrap:wrap;gap:8px">
+      <span class="prism-chip">React</span>
+      <span class="prism-chip">TypeScript</span>
+      <span class="prism-chip removable" onclick="this.style.display='none'" title="Remove tag">CSS ×</span>
+      <span class="prism-chip removable" onclick="this.style.display='none'" title="Remove tag">Accessibility ×</span>
+      <span class="prism-chip" style="background:var(--indigo-dim);color:var(--indigo-lt);border-color:rgba(79,70,229,0.2)">UI Design</span>
+      <span class="prism-chip" style="background:var(--emerald-dim);color:var(--emerald);border-color:rgba(5,150,105,0.2)">Open Source</span>
+    </div></div>
+  </div>
+  <div class="component-block">
+    <div class="block-title" style="margin-bottom:14px">Skeleton Loading</div>
+    <div class="preview-code"><div class="tabs-bar"><div class="tabs-left"><button class="tab-btn active">Preview</button></div></div>
+    <div class="preview-pane">
+      <div style="display:flex;gap:14px;align-items:flex-start;width:100%;max-width:340px">
+        <div class="prism-skeleton" style="width:48px;height:48px;border-radius:50%;flex-shrink:0" aria-hidden="true"></div>
+        <div style="flex:1;display:flex;flex-direction:column;gap:10px">
+          <div class="prism-skeleton" style="height:14px;width:60%" aria-hidden="true"></div>
+          <div class="prism-skeleton" style="height:11px;width:90%" aria-hidden="true"></div>
+          <div class="prism-skeleton" style="height:11px;width:75%" aria-hidden="true"></div>
+        </div>
+      </div>
+    </div></div>
+  </div>
+  <div class="component-block">
+    <div class="block-title" style="margin-bottom:14px">Component Tabs</div>
+    <div class="preview-code"><div class="tabs-bar"><div class="tabs-left"><button class="tab-btn active">Preview</button></div></div>
+    <div class="preview-pane column" style="padding:24px 32px">
+      <div role="tablist" aria-label="Settings tabs">
+        <button class="p-tab active" role="tab" aria-selected="true" id="tab-gen" aria-controls="panel-gen" onclick="switchPTab(this,'panel-gen')">General</button>
+        <button class="p-tab" role="tab" aria-selected="false" id="tab-sec" aria-controls="panel-sec" onclick="switchPTab(this,'panel-sec')">Security</button>
+        <button class="p-tab" role="tab" aria-selected="false" id="tab-not" aria-controls="panel-not" onclick="switchPTab(this,'panel-not')">Notifications</button>
+      </div>
+      <div id="panel-gen" class="p-tab-content" role="tabpanel" aria-labelledby="tab-gen"><p style="font-size:0.85rem;color:var(--muted)">General settings panel content goes here.</p></div>
+      <div id="panel-sec" class="p-tab-content" role="tabpanel" aria-labelledby="tab-sec" hidden><p style="font-size:0.85rem;color:var(--muted)">Security settings — two-factor authentication, sessions.</p></div>
+      <div id="panel-not" class="p-tab-content" role="tabpanel" aria-labelledby="tab-not" hidden><p style="font-size:0.85rem;color:var(--muted)">Notification preferences — email, push, and digest settings.</p></div>
+    </div></div>
+  </div>
+</section>
+
+</div>
+</main>
+
+<script>
+/* ── NAVIGATION ── */
+function navigate(page){
+  document.querySelectorAll('.nav-item').forEach(i=>i.classList.remove('active'));
+  document.querySelectorAll('.page-section').forEach(s=>s.classList.remove('active'));
+  const navEl = document.querySelector(`[data-page="${page}"]`);
+  const pageEl = document.getElementById(`page-${page}`);
+  if(navEl) navEl.classList.add('active');
+  if(pageEl) pageEl.classList.add('active');
+  window.scrollTo({top:0,behavior:'instant'});
+}
+document.querySelectorAll('.nav-item[data-page]').forEach(item=>{
+  item.addEventListener('click',()=>navigate(item.dataset.page));
+  item.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){e.preventDefault();navigate(item.dataset.page);}});
+});
+
+/* ── DARK MODE ── */
+const themeBtn = document.getElementById('themeToggle');
+let dark = false;
+themeBtn.addEventListener('click',()=>{
+  dark=!dark;
+  document.body.classList.toggle('dark',dark);
+  themeBtn.textContent = dark ? '☀️' : '🌙';
+  themeBtn.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Toggle dark mode');
+});
+
+/* ── TABS ── */
+function switchTab(btn, showId){
+  const bar = btn.closest('.tabs-bar');
+  bar.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  const pc = btn.closest('.preview-code');
+  pc.querySelectorAll('.preview-pane,.code-pane').forEach(p=>{
+    p.classList.toggle('active', p.id===showId);
+    if(p.classList.contains('preview-pane')) p.style.display = p.id===showId?'flex':'none';
+    if(p.classList.contains('code-pane')) p.style.display = p.id===showId?'block':'none';
+  });
+  // Always show preview by default
+  if(!showId.includes('code')) pc.querySelectorAll('.preview-pane').forEach(p=>p.style.display=p.id===showId?'flex':'none');
+}
+// Initialize: show preview panes, hide code panes
+document.querySelectorAll('.preview-pane').forEach(p=>{if(!p.style.display)p.style.display='flex'});
+document.querySelectorAll('.code-pane').forEach(p=>{if(!p.classList.contains('active'))p.style.display='none'});
+
+/* ── COPY ── */
+function copyText(text,btn){
+  navigator.clipboard.writeText(text).then(()=>{
+    const orig = btn.innerHTML;
+    btn.innerHTML='✓ Copied!'; btn.classList.add('copied');
+    setTimeout(()=>{btn.innerHTML=orig;btn.classList.remove('copied')},2000);
+  });
+}
+function copyBlock(codeId, btn){
+  const el = document.getElementById(codeId);
+  if(el) copyText(el.innerText||el.textContent, btn);
+}
+function copyInstall(){
+  copyText('npm install prism-ui', {innerHTML:'', classList:{add:()=>{},remove:()=>{}}});
+  const b = document.querySelector('.npm-badge');
+  const orig = b.innerHTML;
+  b.innerHTML = '✓ Copied!';
+  setTimeout(()=>b.innerHTML=orig, 1800);
+}
+
+/* ── TOGGLE SWITCH ── */
+function toggleSwitch(btn){
+  const checked = btn.getAttribute('aria-checked')==='true';
+  btn.setAttribute('aria-checked', String(!checked));
+}
+
+/* ── MODAL ── */
+function openModal(){
+  const m = document.getElementById('demoModal');
+  m.classList.add('open');
+  document.body.style.overflow='hidden';
+  m.querySelector('.modal-close-btn').focus();
+}
+function closeModal(){
+  document.getElementById('demoModal').classList.remove('open');
+  document.body.style.overflow='';
+}
+document.getElementById('demoModal').addEventListener('click',e=>{
+  if(e.target===e.currentTarget) closeModal();
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape') closeModal();
+});
+
+/* ── DROPDOWN ── */
+function toggleDropdown(id){
+  const menu = document.getElementById(id);
+  const btn = document.getElementById(id+'-btn');
+  const isOpen = menu.classList.toggle('open');
+  btn.setAttribute('aria-expanded', String(isOpen));
+}
+document.addEventListener('click',e=>{
+  document.querySelectorAll('.dropdown-menu.open').forEach(dd=>{
+    if(!dd.closest('.prism-dropdown').contains(e.target)){
+      dd.classList.remove('open');
+      const btn = document.getElementById(dd.id+'-btn');
+      if(btn) btn.setAttribute('aria-expanded','false');
+    }
+  });
+});
+
+/* ── COMPONENT TABS (p-tab) ── */
+function switchPTab(btn, panelId){
+  const tablist = btn.closest('[role="tablist"]');
+  tablist.querySelectorAll('[role="tab"]').forEach(t=>{
+    t.classList.remove('active');
+    t.setAttribute('aria-selected','false');
+  });
+  btn.classList.add('active');
+  btn.setAttribute('aria-selected','true');
+  const content = btn.closest('.preview-pane');
+  content.querySelectorAll('[role="tabpanel"]').forEach(p=>p.hidden=p.id!==panelId);
+}
+
+/* ── ALERT DISMISS ── */
+document.querySelectorAll('.alert-close').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const alert = btn.closest('.prism-alert');
+    alert.style.opacity='0'; alert.style.transform='translateX(10px)';
+    alert.style.transition='all 0.3s';
+    setTimeout(()=>alert.style.display='none',300);
+  });
+});
+</script>
+</body>
+</html>
